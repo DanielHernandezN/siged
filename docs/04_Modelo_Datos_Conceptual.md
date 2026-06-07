@@ -1,0 +1,214 @@
+# SIGED - Modelo de Datos Conceptual v0.1
+
+## Estado
+
+Documento en construcción.
+
+Este documento representa el modelo conceptual derivado del análisis de negocio y de la definición de roles y permisos.
+
+---
+
+# Entidades Identificadas
+
+## Organización
+
+### EMPRESA
+
+Representa la organización propietaria de una o más sucursales.
+
+### SUCURSAL
+
+Representa cada local físico perteneciente a una empresa.
+
+---
+
+## Seguridad
+
+### USUARIO
+
+Persona autorizada para acceder al sistema.
+
+### ROL
+
+Define las funciones y permisos de un usuario.
+
+### PERMISO
+
+Catálogo de permisos disponibles en el sistema.
+
+### AUDITORIA
+
+Registro histórico de acciones realizadas por los usuarios.
+
+---
+
+## Operación
+
+### SUJETO
+
+Persona involucrada en uno o más eventos registrados por la empresa.
+
+### DOCUMENTO_IDENTIDAD
+
+Permite asociar uno o varios documentos a un sujeto.
+
+Ejemplos:
+
+* RUN
+* Documento extranjero
+* Identificación provisoria
+
+Un sujeto puede poseer múltiples documentos durante su ciclo de vida.
+
+---
+
+### CASO
+
+Representa un evento o incidente registrado por una sucursal.
+
+Ejemplos:
+
+* Hurto
+* Daños
+* Amenazas
+* Lesiones
+
+Un sujeto puede tener múltiples casos.
+
+---
+
+### DELITO
+
+Catálogo de delitos disponibles para clasificación.
+
+---
+
+### CASO_DELITO
+
+Entidad intermedia que permite asociar uno o varios delitos a un caso.
+
+Ejemplo:
+
+Caso principal:
+
+* Hurto
+
+Delitos asociados:
+
+* Amenazas
+* Lesiones
+
+---
+
+### DOCUMENTO
+
+Archivo asociado a un caso.
+
+Ejemplos:
+
+* Acta de entrega a Carabineros.
+* Boleta de especies.
+* Fotografías.
+* Medidas cautelares.
+* Resoluciones judiciales.
+
+Todos los documentos pertenecen a un caso específico.
+
+---
+
+### MEDIDA_CAUTELAR
+
+Restricción judicial asociada a un sujeto.
+
+Puede aplicarse:
+
+* A una sucursal específica.
+* A toda la empresa.
+
+---
+
+# Relaciones Identificadas
+
+EMPRESA
+→ SUCURSAL
+
+SUCURSAL
+→ USUARIO
+
+SUJETO
+→ DOCUMENTO_IDENTIDAD
+
+SUJETO
+→ CASO
+
+CASO
+→ DOCUMENTO
+
+CASO
+→ DELITO (a través de CASO_DELITO)
+
+SUJETO
+→ MEDIDA_CAUTELAR
+
+---
+
+# Reglas de Negocio Derivadas
+
+## Regla 13
+
+Todo documento debe pertenecer a un caso específico.
+
+No existirán documentos sueltos asociados directamente a un sujeto.
+
+---
+
+## Regla 14
+
+Los documentos serán almacenados como archivos externos.
+
+La base de datos almacenará únicamente:
+
+* Nombre de archivo.
+* Tipo de documento.
+* Ruta de almacenamiento.
+* Fecha de carga.
+* Usuario que realizó la carga.
+
+---
+
+# Diseño de Consulta de Sujetos
+
+La ficha de un sujeto deberá presentar información agrupada por casos.
+
+Ejemplo:
+
+Juan Pérez
+
+Caso Villarrica
+
+* Acta
+* Boleta
+* Fotografías
+
+Caso Temuco
+
+* Acta
+* Fotografías
+
+Caso Pucón
+
+* Medida cautelar
+* Resolución judicial
+
+Este enfoque facilita el seguimiento cronológico y operacional de los antecedentes.
+
+---
+
+# Próximos Pasos
+
+Pendiente:
+
+* Definir atributos de cada entidad.
+* Definir cardinalidades.
+* Construir diagrama conceptual definitivo.
+* Preparar modelo lógico para PostgreSQL.
