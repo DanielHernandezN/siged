@@ -1,253 +1,285 @@
-# SIGED - Modelo de Datos Conceptual v0.1
+# SIGED - Modelo de Datos Conceptual v1.0
 
 ## Estado
 
-Documento en construcción.
+Documento consolidado para la etapa de análisis y diseño previo al desarrollo del MVP.
 
-Este documento representa el modelo conceptual derivado del análisis de negocio y de la definición de roles y permisos.
+Este modelo representa la estructura conceptual de negocio que soportará la gestión de sujetos, casos, documentos, medidas cautelares, seguimiento jurídico y auditoría.
 
 ---
 
-# Entidades Identificadas
+## 1. Objetivo del Modelo
 
-## Organización
+Definir las entidades, atributos principales y relaciones de negocio necesarias para construir el modelo lógico de base de datos de SIGED.
 
-### EMPRESA
+---
+
+## 2. Entidades Principales
+
+### 2.1 Empresa
 
 Representa la organización propietaria de una o más sucursales.
 
-### SUCURSAL
+Atributos sugeridos:
+- id
+- nombre
+- rut
+- estado
+- fecha_creacion
+
+### 2.2 Sucursal
 
 Representa cada local físico perteneciente a una empresa.
 
----
+Atributos sugeridos:
+- id
+- empresa_id
+- nombre
+- codigo
+- direccion
+- estado
+- fecha_creacion
 
-## Seguridad
-
-### USUARIO
+### 2.3 Usuario
 
 Persona autorizada para acceder al sistema.
 
-### ROL
+Atributos sugeridos:
+- id
+- nombre
+- apellido
+- email
+- username
+- password_hash
+- rol_id
+- sucursal_id
+- estado
+- fecha_creacion
 
-Define las funciones y permisos de un usuario.
+### 2.4 Rol
 
-### PERMISO
+Define las funciones y permisos asociados al usuario.
 
-Catálogo de permisos disponibles en el sistema.
+Atributos sugeridos:
+- id
+- nombre
+- descripcion
+- estado
 
-### AUDITORIA
+### 2.5 Permiso
 
-Registro histórico de acciones realizadas por los usuarios.
+Catálogo de permisos disponibles para controlar accesos.
 
----
+Atributos sugeridos:
+- id
+- nombre
+- codigo
+- descripcion
 
-## Operación
+### 2.6 Sujeto
 
-### SUJETO
+Persona involucrada en incidentes o procedimientos registrados por una empresa.
 
-Persona involucrada en uno o más eventos registrados por la empresa.
+Atributos sugeridos:
+- id
+- empresa_id
+- nombres
+- apellidos
+- fecha_nacimiento
+- genero
+- nacionalidad
+- estado_civil
+- estado
+- fecha_creacion
 
-### DOCUMENTO_IDENTIDAD
+### 2.7 DocumentoIdentidad
 
-Permite asociar uno o varios documentos a un sujeto.
+Permite mantener el historial documental de un sujeto.
 
-Ejemplos:
+Atributos sugeridos:
+- id
+- sujeto_id
+- tipo_documento
+- numero_documento
+- es_principal
+- fecha_emision
+- estado
 
-* RUN
-* Documento extranjero
-* Identificación provisoria
+### 2.8 Caso
 
-Un sujeto puede poseer múltiples documentos durante su ciclo de vida.
+Representa un evento o incidente registrado en una sucursal.
 
----
+Atributos sugeridos:
+- id
+- empresa_id
+- sucursal_id
+- sujeto_id
+- usuario_responsable_id
+- fecha_registro
+- descripcion
+- tipo_evento
+- monto_estimado
+- estado
+- observaciones
 
-### CASO
+### 2.9 Delito
 
-Representa un evento o incidente registrado por una sucursal.
+Catálogo de tipos de delitos o hechos relevantes.
 
-Ejemplos:
+Atributos sugeridos:
+- id
+- nombre
+- descripcion
+- estado
 
-* Hurto
-* Daños
-* Amenazas
-* Lesiones
-
-Un sujeto puede tener múltiples casos.
-
----
-
-### DELITO
-
-Catálogo de delitos disponibles para clasificación.
-
----
-
-### CASO_DELITO
+### 2.10 CasoDelito
 
 Entidad intermedia que permite asociar uno o varios delitos a un caso.
 
-Ejemplo:
+Atributos sugeridos:
+- id
+- caso_id
+- delito_id
+- observacion
 
-Caso principal:
-
-* Hurto
-
-Delitos asociados:
-
-* Amenazas
-* Lesiones
-
----
-
-### DOCUMENTO
+### 2.11 Documento
 
 Archivo asociado a un caso.
 
-Ejemplos:
+Atributos sugeridos:
+- id
+- caso_id
+- usuario_carga_id
+- tipo_documento
+- nombre_archivo
+- ruta_archivo
+- tamano_bytes
+- fecha_carga
+- estado
 
-* Acta de entrega a Carabineros.
-* Boleta de especies.
-* Fotografías.
-* Medidas cautelares.
-* Resoluciones judiciales.
+### 2.12 MedidaCautelar
 
-Todos los documentos pertenecen a un caso específico.
+Restricción o protección aplicada a un sujeto, sucursal o empresa.
 
----
+Atributos sugeridos:
+- id
+- empresa_id
+- sucursal_id
+- sujeto_id
+- usuario_registro_id
+- tipo_alcance
+- descripcion
+- fecha_inicio
+- fecha_termino
+- estado
+- vigente
 
-### MEDIDA_CAUTELAR
+### 2.13 SeguimientoCaso
 
-Restricción judicial asociada a un sujeto.
+Historial jurídico y administrativo asociado a un caso.
 
-Puede aplicarse:
+Atributos sugeridos:
+- id
+- caso_id
+- usuario_id
+- fecha
+- tipo_seguimiento
+- descripcion
+- estado
 
-* A una sucursal específica.
-* A toda la empresa.
+### 2.14 Auditoria
 
----
+Registro histórico de acciones realizadas por el sistema y los usuarios.
 
-# Relaciones Identificadas
-
-EMPRESA
-→ SUCURSAL
-
-SUCURSAL
-→ USUARIO
-
-SUJETO
-→ DOCUMENTO_IDENTIDAD
-
-SUJETO
-→ CASO
-
-CASO
-→ DOCUMENTO
-
-CASO
-→ DELITO (a través de CASO_DELITO)
-
-SUJETO
-→ MEDIDA_CAUTELAR
-
----
-
-# Reglas de Negocio Derivadas
-
-## Regla 13
-
-Todo documento debe pertenecer a un caso específico.
-
-No existirán documentos sueltos asociados directamente a un sujeto.
+Atributos sugeridos:
+- id
+- usuario_id
+- entidad
+- accion
+- detalle
+- fecha_registro
+- ip_origen
 
 ---
 
-## Regla 14
+## 3. Relaciones Principales
 
-Los documentos serán almacenados como archivos externos.
-
-La base de datos almacenará únicamente:
-
-* Nombre de archivo.
-* Tipo de documento.
-* Ruta de almacenamiento.
-* Fecha de carga.
-* Usuario que realizó la carga.
-
----
-
-# Diseño de Consulta de Sujetos
-
-La ficha de un sujeto deberá presentar información agrupada por casos.
-
-Ejemplo:
-
-Juan Pérez
-
-Caso Villarrica
-
-* Acta
-* Boleta
-* Fotografías
-
-Caso Temuco
-
-* Acta
-* Fotografías
-
-Caso Pucón
-
-* Medida cautelar
-* Resolución judicial
-
-Este enfoque facilita el seguimiento cronológico y operacional de los antecedentes.
+- Una Empresa tiene muchas Sucursales.
+- Una Sucursal tiene muchos Usuarios y muchos Casos.
+- Un Usuario tiene un Rol.
+- Un Rol puede tener muchos Permisos.
+- Una Empresa tiene muchos Sujetos y muchos Casos.
+- Un Sujeto tiene muchos Documentos de Identidad y muchos Casos.
+- Un Caso tiene uno o muchos Documentos.
+- Un Caso puede tener uno o muchos Delitos a través de CasoDelito.
+- Un Sujeto puede tener muchas Medidas Cautelares.
+- Un Caso puede tener muchos Seguimientos Caso.
+- Toda acción relevante debe quedar registrada en Auditoria.
 
 ---
 
-# Próximos Pasos
+## 4. Cardinalidades Sugeridas
 
-Pendiente:
+- Empresa 1 -> N Sucursal
+- Empresa 1 -> N Sujeto
+- Empresa 1 -> N Caso
+- Sucursal 1 -> N Caso
+- Sucursal 1 -> N Usuario
+- Sujeto 1 -> N DocumentoIdentidad
+- Sujeto 1 -> N Caso
+- Caso 1 -> N Documento
+- Caso 1 -> N CasoDelito
+- Delito 1 -> N CasoDelito
+- Sujeto 1 -> N MedidaCautelar
+- Caso 1 -> N SeguimientoCaso
 
-* Definir atributos de cada entidad.
-* Definir cardinalidades.
-* Construir diagrama conceptual definitivo.
-* Preparar modelo lógico para PostgreSQL.
+---
 
-## RN-15
+## 5. Reglas de Negocio Derivadas del Modelo
+
+### RN-15
 
 La auditoría será permanente y no podrá ser modificada ni eliminada por usuarios operativos.
 
-Toda acción registrada deberá mantenerse disponible para revisión histórica.
-
----
-
-## RN-16
+### RN-16
 
 El sistema permitirá registrar trabajadores afectados dentro de un procedimiento.
 
-Los trabajadores afectados podrán corresponder a:
-
-- Guardias.
-- Supervisores.
-- Encargados de Seguridad.
-- Otros trabajadores autorizados.
-
-La afectación podrá clasificarse como:
-
-- Amenazas.
-- Lesiones.
-- Agresión verbal.
-- Agresión física.
-- Daños.
-- Otros.
-
----
-
-## RN-17
+### RN-17
 
 El sistema permitirá registrar el monto económico asociado a cada caso.
 
-Esta información permitirá calcular:
+### RN-18
+
+Los documentos serán almacenados como archivos externos, mientras que la base de datos conservará su metadata y trazabilidad.
+
+---
+
+## 6. Diseño de Consulta de Sujetos
+
+La ficha de un sujeto deberá organizar la información por casos y documentos asociados.
+
+Ejemplo:
+
+- Caso Villarrica
+  - Acta
+  - Boleta
+  - Fotografías
+- Caso Temuco
+  - Acta
+  - Fotografías
+- Caso Pucón
+  - Medida cautelar
+  - Resolución judicial
+
+Este enfoque facilita la consulta operativa, la revisión histórica y la trazabilidad del sujeto.
+
+---
+
+## 7. Próximos Pasos
+
+El siguiente paso será convertir este modelo conceptual en un modelo lógico para PostgreSQL, incluyendo tablas, columnas, tipos de datos, índices y restricciones.
+
 
 - Monto total afectado por sujeto.
 - Monto total afectado por sucursal.
