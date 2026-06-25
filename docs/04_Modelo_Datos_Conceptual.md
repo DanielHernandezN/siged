@@ -212,3 +212,19 @@ Pendiente:
 * Definir cardinalidades.
 * Construir diagrama conceptual definitivo.
 * Preparar modelo lógico para PostgreSQL.
+
+
+
+## Observación Pendiente
+
+La incorporación de una fotografía principal del sujeto como atributo permanente del sistema queda pendiente de validación jurídica.
+
+Se deberá consultar con asesoría legal respecto a:
+
+* Almacenamiento de imágenes de personas.
+* Tratamiento de datos personales.
+* Plazos de conservación.
+* Finalidad del tratamiento.
+* Restricciones de acceso.
+
+Mientras no exista validación jurídica, las fotografías podrán ser almacenadas únicamente como documentos asociados a un caso específico.
