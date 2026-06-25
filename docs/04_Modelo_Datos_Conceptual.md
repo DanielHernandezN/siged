@@ -213,6 +213,89 @@ Pendiente:
 * Construir diagrama conceptual definitivo.
 * Preparar modelo lógico para PostgreSQL.
 
+## RN-15
+
+La auditoría será permanente y no podrá ser modificada ni eliminada por usuarios operativos.
+
+Toda acción registrada deberá mantenerse disponible para revisión histórica.
+
+---
+
+## RN-16
+
+El sistema permitirá registrar trabajadores afectados dentro de un procedimiento.
+
+Los trabajadores afectados podrán corresponder a:
+
+- Guardias.
+- Supervisores.
+- Encargados de Seguridad.
+- Otros trabajadores autorizados.
+
+La afectación podrá clasificarse como:
+
+- Amenazas.
+- Lesiones.
+- Agresión verbal.
+- Agresión física.
+- Daños.
+- Otros.
+
+---
+
+## RN-17
+
+El sistema permitirá registrar el monto económico asociado a cada caso.
+
+Esta información permitirá calcular:
+
+- Monto total afectado por sujeto.
+- Monto total afectado por sucursal.
+- Monto total afectado por empresa.
+- Historial económico asociado a reincidencia.
+
+---
+
+## RN-18
+
+SIGED deberá mantener trazabilidad histórica de las identificaciones asociadas a un sujeto.
+
+Cuando un sujeto inicialmente registrado con identificación provisoria obtenga una identificación definitiva, el sistema deberá permitir la actualización sin perder el historial previo.
+
+Ejemplos:
+
+- RUN definitivo.
+- Pasaporte.
+- DNI extranjero.
+- Documento provisorio.
+
+---
+
+## RN-19
+
+Los guardias pertenecientes a empresas de seguridad externas podrán registrar procedimientos únicamente en las sucursales donde mantengan autorización vigente.
+
+La información registrada será compartida con los responsables de seguridad de la empresa propietaria de la sucursal.
+
+---
+
+## RN-20
+
+SIGED implementará un modelo de control de acceso basado en Roles y Permisos (RBAC).
+
+Las autorizaciones no estarán definidas directamente en el código.
+
+El sistema deberá mantener:
+
+- ROL
+- PERMISO
+- ROL_PERMISO
+
+Cada rol podrá poseer múltiples permisos.
+
+Cada permiso podrá ser asignado a múltiples roles.
+
+La administración de permisos permitirá adaptar el sistema a futuras necesidades sin modificar la estructura principal de la aplicación.
 
 
 ## Observación Pendiente
