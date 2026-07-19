@@ -1,16 +1,8 @@
-export default function home () {
+export default function Home() {
+
   return (
     <main>
-      <h1>SIGED</h1>
-
-      <p>Sistema de Gestión de Evidencias y Delitos en Retail</p>
-
-      <section>
-        <div>
-          <button>Ingresar</button>
-        </div>
-      </section>
+      <button> Ingresar</button>
     </main>
   );
 }
-
