@@ -1,16 +1,35 @@
 "use client";
 
+import Image from "next/image";
 
 export default function Home() {
+    
 
-    return(
-
-    <main>
-        <section>
-            <h1>Login SIGED</h1>
+    return( 
+        
+    <main className="flex min-h-screen">    
+       <section className="
+            flex-1
+            flex
+            flex-col
+            items-center
+            justify-center
+            gap-8
+            bg-blue-950
+            text-white
+            ">            
+            <Image src="/logo-siged.jpeg"
+            alt="Logo SIGED"
+            width={220}
+            height={60}
+            className="rounded-2xl"
+            />
+            <p className="text-center text-2xl">
+              Sistema de Gestión de Eventos Delictuales en Retail
+            </p>
         </section>
       
-    <section>
+    <section className="flex-1">
         <form>
           <label htmlFor="username">
           Usuario:
