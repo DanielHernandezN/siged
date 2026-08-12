@@ -29,27 +29,60 @@ export default function Home() {
             </p>
         </section>
       
-    <section className="flex-1">
-        <form>
-          <label htmlFor="username">
+    <section className="flex-1 bg-white flex items-center justify-center">
+
+    <div className=" 
+        flex 
+        flex-col 
+        gap-4 
+        w-70 
+        p-15 
+        rounded-lg 
+        shadow-lg 
+        bg-white
+        "> 
+
+        <form >
+          <h1 className="text-1xl font-bold text-center mb-6
+          text-gray-800">Iniciar Sesión</h1>
+
+          <label htmlFor="username" 
+          className="block text-sm font-medium text-gray-700">
           Usuario:
           </label>
           
           <input type="text" id="username" name="username" required 
-          className="block text-sm font-medium text-gray-700 border rounded-md"/>
+          className="block w-full px-3 py-2 
+          text-sm font-medium text-gray-700 border rounded-md"
+          placeholder="Ej: Siged01"/>
 
-          <label htmlFor="password">
-          Contraseña:
+          <label htmlFor="password" 
+          className="block text-sm font-medium text-gray-700
+          mt-4">
+          
+          Contraseña: 
           </label>
         
           <input type="password" id="password" name="password" required 
-          className="block text-sm font-medium text-gray-700 border rounded-md"/>
+          className="block w-full px-3 py-2 text-sm 
+          font-medium text-gray-700 border rounded-md"
+          placeholder="Ingrese Contraseña"/>
 
-          <button type="submit">
-            Ingresar
-          </button>
-        
+        <div className="flex justify-center mt-4">
+          <button type="submit" 
+          className="
+          bg-blue-900
+          hover:bg-blue-500
+          text-white 
+          font-bold
+          py-2 px-4 
+          border border-blue-200
+          active:scale-90
+          rounded">Ingresar</button>
+        </div>
         </form>
+
+    </div>
     </section>
 
     </main>
