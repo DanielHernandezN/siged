@@ -7,8 +7,9 @@ export default function Home() {
 
   const [usuario, setUsuario] = useState("");
   const [contraseña, setContraseña] = useState("");
-    
-
+  function ingresar(event){
+  event.preventDefault();
+  }
     return( 
         
     <main className="flex min-h-screen">    
@@ -46,7 +47,7 @@ export default function Home() {
         bg-white
         "> 
 
-        <form >
+        <form  onSubmit={ingresar}>
           <h1 className="text-xl font-bold text-center mb-6
           text-gray-800">Iniciar Sesión</h1>
 
