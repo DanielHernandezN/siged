@@ -1,8 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 
 export default function Home() {
+
+  const [usuario, setUsuario] = useState("");
+  const [contraseña, setContraseña] = useState("");
     
 
     return( 
@@ -36,14 +40,14 @@ export default function Home() {
         flex-col 
         gap-4 
         w-70 
-        p-15 
+        p-10 
         rounded-lg 
         shadow-lg 
         bg-white
         "> 
 
         <form >
-          <h1 className="text-1xl font-bold text-center mb-6
+          <h1 className="text-xl font-bold text-center mb-6
           text-gray-800">Iniciar Sesión</h1>
 
           <label htmlFor="username" 
@@ -51,10 +55,14 @@ export default function Home() {
           Usuario:
           </label>
           
-          <input type="text" id="username" name="username" required 
-          className="block w-full px-3 py-2 
+          <input type="text" id="username" name="username" 
+          onChange={(event) => setUsuario(event.target.value)}
+          value={usuario}
+
+          required className="block w-full px-3 py-2 
           text-sm font-medium text-gray-700 border rounded-md"
-          placeholder="Ej: Siged01"/>
+          placeholder="Ej: Siged01"
+          />
 
           <label htmlFor="password" 
           className="block text-sm font-medium text-gray-700
@@ -63,7 +71,11 @@ export default function Home() {
           Contraseña: 
           </label>
         
-          <input type="password" id="password" name="password" required 
+          <input type="password" id="password" name="password" 
+          onChange={(event) => setContraseña (event.target.value)}
+          value={contraseña}
+
+          required 
           className="block w-full px-3 py-2 text-sm 
           font-medium text-gray-700 border rounded-md"
           placeholder="Ingrese Contraseña"/>
