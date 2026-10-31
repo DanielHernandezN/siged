@@ -1,8 +1,10 @@
-# SIGED — Ruta del Proyecto (Documento Vivo)
+# SIGED — Ruta del Proyecto (Documento Histórico)
 
-> **Propósito**: Este archivo es el punto de partida rápido para retomar el trabajo sin releer todo el código ni la documentación completa. Actualízalo cada vez que terminemos una sesión de trabajo.
+> ⚠️ **Este documento quedó como registro histórico de la primera sesión.**
+> La ruta vigente, el estado de pausa y la bitácora actual están en
+> [`PLAN_DE_TRABAJO.md`](./PLAN_DE_TRABAJO.md). Lee ese archivo primero.
 >
-> **Última actualización**: 2026-10-19
+> **Última actualización de este documento histórico**: 2026-10-19
 
 ---
 

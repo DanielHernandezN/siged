@@ -1,0 +1,772 @@
+# SIGED — Plan de Trabajo y Bitácora
+
+> **Este es el documento de continuidad del proyecto.**
+> Al iniciar cualquier sesión, se lee este archivo primero. No se empieza desde cero.
+>
+> **Última actualización:** 2026-10-30
+> **Fase actual:** Fase 0 — Orden y línea base
+> **Próxima tarea:** F0-T7 — Escribir el project charter
+> **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Faltan charter, ADRs, CI y revisión de dependencias.
+
+---
+
+## 0. Estado de pausa
+
+Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe leer una persona o una IA para retomar.
+
+| Campo | Valor |
+|---|---|
+| Fecha de la última sesión | 2026-10-30 |
+| Fase actual | Fase 0 — Orden y línea base |
+| Última tarea completada | F0-T6 — Reglas de negocio unificadas |
+| Tarea en curso | Ninguna |
+| Próxima tarea | F0-T7 — Escribir el project charter |
+| Build (`npm run build`) | ✅ Pasa |
+| Typecheck (`npx tsc --noEmit`) | ✅ Sin errores |
+| Lint (`npm run lint`) | ✅ Sin errores ni advertencias |
+| Dependencias (`npm audit --omit=dev`) | ⚠️ 6 vulnerabilidades: 1 crítica, 4 altas, 1 moderada |
+| Base de datos | ❌ No existe |
+| Autenticación real | ❌ No existe |
+| Tests | ❌ No existen |
+| CI | ❌ No existe |
+| Decisiones base | ✅ D-001, D-004, D-005 y D-006 resueltas |
+| Documento de reglas | ✅ `docs/08_Reglas_Negocio_Unificadas.md` |
+
+**Regla:** no se avanza a la Fase 1 mientras el build, el typecheck y el lint no estén en verde.
+
+**Nota de seguridad:** `npm audit` recomienda actualizar Next.js a `16.4.3`. No se actualizó automáticamente para no introducir cambios sin evaluación. Queda registrado como F0-T11.
+
+---
+
+## 1. Protocolo para iniciar una sesión
+
+### 1.1 Instrucción para la IA
+
+Al comenzar una sesión nueva, sigue este orden:
+
+1. Leer completo `docs/PLAN_DE_TRABAJO.md`.
+2. Revisar el **Estado de pausa** y la **Fase actual**.
+3. Ejecutar las verificaciones del proyecto:
+   ```bash
+   npm run build
+   npm run lint
+   npx tsc --noEmit
+   ```
+4. Comparar el resultado real con el estado documentado.
+5. Elegir **una sola** tarea no completada de la fase actual, empezando por la primera.
+6. Explicar antes de cambiar código:
+   - qué se va a hacer,
+   - por qué,
+   - qué archivos se tocarán,
+   - cómo se verificará.
+7. Hacer cambios pequeños y enfocados.
+8. Verificar de nuevo.
+9. Actualizar este documento:
+   - marcar la tarea como `[x]`,
+   - actualizar el **Estado de pausa**,
+   - agregar una entrada en la **Bitácora**,
+   - dejar escrita la **Próxima tarea**.
+10. No avanzar a otra fase sin cumplir el **Criterio de salida** de la fase actual.
+
+### 1.2 Instrucción para el estudiante
+
+Antes de pedir ayuda, revisa:
+
+- ¿En qué fase estamos?
+- ¿Cuál es la próxima tarea?
+- ¿Qué error exacto aparece?
+- ¿Qué intenté hacer?
+- ¿Qué aprendí o qué no entiendo?
+
+No necesitas saber programar todo. Sí necesitas poder explicar **qué problema estamos resolviendo** y **por qué** se toma cada decisión.
+
+### 1.3 Al pausar una sesión
+
+Actualiza el bloque **Estado de pausa** con:
+
+- fecha,
+- fase,
+- tarea completada,
+- tarea en curso,
+- resultado de build/lint/typecheck,
+- próxima tarea,
+- bloqueos o decisiones pendientes.
+
+Luego agrega una entrada breve en la bitácora.
+
+### 1.4 Al retomar una sesión
+
+Lee el estado de pausa, ejecuta las verificaciones y continúa desde la próxima tarea. No rehagas fases anteriores salvo que una verificación haya fallado.
+
+---
+
+## 2. Reglas de trabajo
+
+1. **Una tarea a la vez.** Evitar cambios masivos.
+2. **Primero hacer que funcione; después hacerlo bonito.**
+3. **No avanzar con build roto.** Un proyecto que no compila no es un proyecto terminado.
+4. **Cada regla de negocio importante debe tener un test.**
+5. **La seguridad se valida en el servidor**, no solo escondiendo botones.
+6. **No usar datos reales** sin acuerdo, anonimización y autorización.
+7. **No agregar IA, OCR, reconocimiento facial ni integraciones judiciales** en el MVP.
+8. **Cada decisión importante se registra** en un ADR o en este documento.
+9. **Cada cambio se explica en lenguaje simple.** El objetivo es aprender, no solo entregar.
+10. **Si hay una decisión pendiente que cambia el diseño, se pregunta antes de programar.**
+
+---
+
+## 3. Idea central y alcance
+
+### 3.1 Qué es SIGED
+
+> **SIGED centraliza el historial de eventos delictuales de una empresa retail para que el equipo de seguridad pueda identificar reincidencia y medidas cautelares vigentes en segundos, con permisos por rol y trazabilidad completa.**
+
+### 3.2 Pregunta central que debe responder el sistema
+
+> “¿Quién es esta persona, qué historial tiene en la empresa, tiene una medida cautelar vigente y es reincidente?”
+
+Todo el MVP gira alrededor de esa pregunta.
+
+### 3.3 Usuarios
+
+- Guardia.
+- Supervisor.
+- Encargado de Seguridad.
+- Subgerente.
+- Gerente.
+
+### 3.4 Alcance del MVP
+
+| Prioridad | Funcionalidad |
+|---|---|
+| **Imprescindible** | Login real, sesión, RBAC, empresa/sucursal, sujeto, caso, búsqueda, ficha resumen, reincidencia, medida cautelar, alerta, auditoría, soft delete, tests, CI |
+| **Deseable** | Carga de documentos, reportes, administración de usuarios, vista de auditoría, recuperación de contraseña |
+| **Fuera del MVP** | Guardias de empresas externas, multiempresa tipo SaaS, integración judicial, OCR, IA, reconocimiento facial, app móvil, analítica avanzada |
+
+### 3.5 Criterio de recorte
+
+Si el tiempo no alcanza:
+
+1. Se recortan reportes y documentos.
+2. Se mantienen autenticación, permisos, auditoría y la ficha del sujeto.
+3. Nunca se recorta la seguridad para “llegar más rápido”.
+
+---
+
+## 4. Estado actual del proyecto
+
+### 4.1 Evidencia técnica
+
+| Verificación | Resultado | Detalle |
+|---|---|---|
+| `npm run build` | ✅ Pasa | Compila y genera las rutas `/`, `/login` y `/Dashboard` |
+| `npx tsc --noEmit` | ✅ Sin errores | Layout corregido y evento del login tipado |
+| `npm run lint` | ✅ Sin errores ni advertencias | Código muerto eliminado |
+| `npm audit --omit=dev` | ⚠️ 6 vulnerabilidades | 1 crítica en Next.js; actualización pendiente |
+| Tests | ❌ No existen | No hay framework ni scripts |
+| Base de datos | ❌ No existe | Sin `prisma/`, sin migraciones |
+| Autenticación | ❌ No existe | Login solo hace `preventDefault` |
+| Protección de rutas | ❌ No existe | Sin middleware ni verificación server-side |
+
+### 4.2 Archivos vacíos o incompletos
+
+- `app/Dashboard/layout.tsx` — corregido con un layout mínimo válido.
+- `components/Button.tsx` — vacío.
+- `components/DashboardLayout.tsx` — vacío.
+- `components/Footer.tsx` — vacío.
+- `components/Header.tsx` — vacío.
+- `components/Sidebar.tsx` — vacío.
+- `constants/menu.ts` — vacío.
+
+### 4.3 Deuda conocida
+
+- Documentos de negocio con contradicciones de roles, medidas y reincidencia.
+- Modelo de datos solo conceptual.
+- Ruta `/Dashboard` con mayúscula.
+- Función `Home` usada como login.
+- Historial de Git con mensajes poco descriptivos.
+- Sin `.env.example`, sin `.nvmrc`, sin Prettier.
+- Dependencias vulnerables según `npm audit`; evaluar actualización de Next.js.
+- Sin CI ni tests.
+
+---
+
+## 5. Decisiones de diseño
+
+Estas decisiones bloquean fases. Las resueltas están documentadas en `docs/08_Reglas_Negocio_Unificadas.md`.
+
+| ID | Decisión | Estado | Decisión vigente | Bloquea |
+|---|---|---|---|---|
+| D-001 | ¿Una empresa o SaaS multiempresa? | ✅ Resuelta | Una empresa con sucursales; `empresa_id` desde el inicio para futura multiempresa | Fase 1 |
+| D-002 | ¿Autenticación con librería o propia? | ⬜ Pendiente | Evaluar Auth.js; si se hace propia, usar cookies seguras y Argon2id | Fase 2 |
+| D-003 | ¿Dónde se guardan los documentos? | ⬜ Pendiente | Object storage si se despliega en Vercel; local solo en Docker/VPS | Fase 6 |
+| D-004 | Matriz de roles definitiva | ✅ Resuelta | Permisos atómicos + alcance por sucursal/empresa; ver documento 08 | Fase 2 |
+| D-005 | Definición de reincidencia | ✅ Resuelta | 3+ casos `CONFIRMADO` o `CERRADO`, por empresa, calculado dinámicamente | Fase 3 |
+| D-006 | Destinatario de medidas cautelares | ✅ Resuelta | Una persona natural o una sucursal; exactamente un destinatario por medida | Fase 1 y 5 |
+| D-007 | ¿Dónde se despliega? | ⬜ Pendiente | Demo en Vercel + PostgreSQL administrado; piloto privado según TI del retail | Fase 8 |
+| D-008 | ¿Documentos en el MVP? | ⬜ Pendiente | Metadata y carga opcional; si el tiempo aprieta, se posterga | Fase 6 |
+| D-009 | Uso de datos reales | ⬜ Pendiente | Sintéticos primero; reales solo con acuerdo y revisión legal | Fase 9 |
+
+**Formato de una decisión:** contexto → opciones → decisión → consecuencias. Guardar en `docs/adr/`.
+
+---
+
+## 6. Fases de trabajo
+
+La ruta crítica es:
+
+```text
+Fase 0 → Fase 1 → Fase 2 → Fase 3 → Fase 4 → Fase 5 → Fase 8 → Fase 9
+```
+
+Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
+
+---
+
+### Fase 0 — Orden y línea base
+
+**Objetivo:** dejar el proyecto compilando, documentado y con una base mínima de calidad.
+
+**Por qué:** sin esto, cualquier avance posterior se construye sobre arena.
+
+**Tareas:**
+
+- [x] **F0-T0** — Crear `docs/PLAN_DE_TRABAJO.md` y marcar `PROYECTO_RUTA.md` como histórico.
+- [x] **F0-T1** — Reparar `app/Dashboard/layout.tsx`: se creó un layout mínimo válido que devuelve `children`.
+- [x] **F0-T2** — Tipar el evento del formulario de login con `FormEvent<HTMLFormElement>`.
+- [x] **F0-T3** — Eliminar el código muerto de `app/page.tsx`, quitar `"use client"` y corregir `active:scale-95`.
+- [x] **F0-T4** — Corregir metadata: `title: "SIGED"`, `lang="es-CL"`, descripción real.
+- [x] **F0-T5** — Actualizar `README.md`, nombre del paquete a `siged` y `engines.node >=20.9.0`.
+- [x] **F0-T6** — Resolver D-001, D-004, D-005 y D-006 en `docs/08_Reglas_Negocio_Unificadas.md`.
+- [ ] **F0-T7** — Escribir un project charter de una página: problema, usuarios, alcance, fuera de alcance, métricas.
+- [ ] **F0-T8** — Crear ADRs iniciales: stack, autenticación, multi-tenancy y almacenamiento.
+- [ ] **F0-T9** — Crear CI mínima: instalar, lint, typecheck y build.
+- [ ] **F0-T10** — Revisar convenciones de nombres, rutas y commits.
+- [ ] **F0-T11** — Evaluar y aplicar actualización de Next.js y dependencias vulnerables (`npm audit`), verificando build y pruebas después.
+
+**Entregable:** proyecto que compila y documentación mínima de decisiones.
+
+**Criterio de salida:**
+
+- `npm run build` en verde.
+- `npx tsc --noEmit` en verde.
+- `npm run lint` sin errores.
+- CI ejecutándose en GitHub.
+- Decisiones D-001, D-004, D-005 y D-006 documentadas.
+- `npm audit --omit=dev` revisado; toda vulnerabilidad crítica tiene actualización o mitigación documentada.
+
+**Conceptos que debes poder explicar:**
+
+- Diferencia entre error de compilación, error de tipos y advertencia de lint.
+- Por qué un `layout.tsx` vacío rompe Next.js.
+- Qué es un ADR y para qué sirve.
+- Qué es CI y por qué se ejecuta antes de mergear.
+
+**Tiempo estimado:** 2 a 4 días.
+
+---
+
+### Fase 1 — Modelo de datos y base de datos
+
+**Objetivo:** convertir el modelo conceptual en una base PostgreSQL real, reproducible y probada.
+
+**Por qué:** el corazón de SIGED son las relaciones entre sujetos, casos, medidas y auditoría. Si el modelo está mal, la UI se rehace.
+
+**Tareas:**
+
+- [ ] **F1-T1** — Definir entidades, relaciones, cardinalidades y restricciones.
+- [ ] **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
+- [ ] **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
+- [ ] **F1-T4** — Escribir `schema.prisma`.
+- [ ] **F1-T5** — Crear la primera migración.
+- [ ] **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
+- [ ] **F1-T7** — Crear ERD y diccionario de datos.
+- [ ] **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
+- [ ] **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
+
+**Entregable:** base de datos reproducible desde cero con un comando.
+
+**Criterio de salida:**
+
+- `prisma migrate dev` funciona desde una base vacía.
+- El seed crea datos de prueba.
+- Los tests de restricciones pasan.
+- El ERD coincide con el esquema.
+
+**Conceptos que debes poder explicar:**
+
+- Qué es una tabla, una clave primaria y una clave foránea.
+- Qué es una migración y por qué no se edita la base a mano.
+- Qué es un seed.
+- Qué es soft delete y por qué no se borra físicamente.
+- Qué es un índice y para qué sirve.
+- Qué significa aislamiento por empresa.
+
+**Tiempo estimado:** 1 a 2 semanas.
+
+---
+
+### Fase 2 — Autenticación y RBAC
+
+**Objetivo:** que cada usuario entre con credenciales reales y vea solo lo que su rol permite.
+
+**Por qué:** sin autenticación no hay sistema seguro; sin RBAC no se cumple la regla más importante del negocio.
+
+**Tareas:**
+
+- [ ] **F2-T1** — Cerrar D-002 con un ADR.
+- [ ] **F2-T2** — Modelar usuarios, roles, permisos y relación rol-permiso.
+- [ ] **F2-T3** — Implementar login, logout y sesión.
+- [ ] **F2-T4** — Implementar hash de contraseñas con Argon2id.
+- [ ] **F2-T5** — Crear helper de autorización server-side.
+- [ ] **F2-T6** — Proteger rutas y Server Actions.
+- [ ] **F2-T7** — Implementar layout del dashboard: Header, Sidebar, Footer y menú según permisos.
+- [ ] **F2-T8** — Probar: login correcto, login incorrecto, sesión expirada, acceso denegado y acceso entre empresas.
+- [ ] **F2-T9** — Registrar en auditoría los eventos de autenticación relevantes.
+
+**Entregable:** login real y dashboard protegido.
+
+**Criterio de salida:**
+
+- Un guardia y un gerente ven opciones distintas.
+- Un usuario no puede acceder a una ruta prohibida escribiendo la URL.
+- Un usuario de empresa A no puede ver datos de empresa B.
+- Los tests de autorización pasan.
+
+**Conceptos que debes poder explicar:**
+
+- Qué es una sesión y qué guarda una cookie.
+- Por qué no se guarda la contraseña en texto plano.
+- Qué es un hash y por qué Argon2id.
+- Qué es RBAC.
+- Por qué el middleware no basta como única protección.
+- Qué es un IDOR y cómo se previene.
+
+**Tiempo estimado:** 1 a 2 semanas.
+
+---
+
+### Fase 3 — Sujetos y búsqueda
+
+**Objetivo:** construir la primera rebanada vertical completa y responder la pregunta central.
+
+**Por qué:** es el corazón del producto. Si esto funciona, el resto se puede replicar.
+
+**Tareas:**
+
+- [ ] **F3-T1** — Buscar sujeto por documento, nombre o fecha de nacimiento.
+- [ ] **F3-T2** — Mostrar ficha resumen: edad, casos, último caso, última sucursal, reincidencia y medida vigente.
+- [ ] **F3-T3** — Crear sujeto con identificación provisional.
+- [ ] **F3-T4** — Detectar duplicados por documento, nombre y fecha de nacimiento.
+- [ ] **F3-T5** — Calcular reincidencia según D-005.
+- [ ] **F3-T6** — Registrar auditoría de creación y modificación.
+- [ ] **F3-T7** — Probar búsqueda, duplicados, reincidencia y permisos.
+
+**Entregable:** demo de 5 minutos que responde la pregunta central.
+
+**Criterio de salida:**
+
+- Se puede buscar un sujeto y ver su resumen en menos de 10 segundos.
+- Se advierte un posible duplicado antes de crear.
+- La reincidencia se calcula correctamente.
+- La creación queda auditada.
+- Un guardia no ve campos judiciales sensibles.
+
+**Conceptos que debes poder explicar:**
+
+- Qué es un caso de uso.
+- Qué es validación de entrada.
+- Qué es una consulta con filtros y por qué importa el índice.
+- Qué es un dato derivado y por qué no siempre se almacena.
+- Qué es auditoría.
+
+**Tiempo estimado:** 1 a 2 semanas.
+
+---
+
+### Fase 4 — Casos y participantes
+
+**Objetivo:** registrar casos con múltiples personas involucradas y delitos asociados.
+
+**Por qué:** un caso no siempre tiene un solo sujeto. Puede haber autor, cómplice, víctima, trabajador afectado o testigo.
+
+**Tareas:**
+
+- [ ] **F4-T1** — Modelar `Caso`, `CasoSujeto` y rol de participación.
+- [ ] **F4-T2** — Crear y editar casos.
+- [ ] **F4-T3** — Asociar delitos mediante catálogo.
+- [ ] **F4-T4** — Definir estados del caso y transiciones permitidas.
+- [ ] **F4-T5** — Registrar auditoría de cambios.
+- [ ] **F4-T6** — Probar creación, edición, estados y permisos.
+
+**Entregable:** historial de casos por sujeto.
+
+**Criterio de salida:**
+
+- Un caso puede tener varios participantes.
+- Solo los roles autorizados modifican casos.
+- Cada cambio queda auditado.
+- Los estados inválidos se rechazan.
+
+**Conceptos que debes poder explicar:**
+
+- Qué es una tabla intermedia y por qué existe.
+- Qué es integridad referencial.
+- Qué es una transacción.
+- Qué es una máquina de estados.
+
+**Tiempo estimado:** 1 a 2 semanas.
+
+---
+
+### Fase 5 — Medidas cautelares y alertas
+
+**Objetivo:** gestionar medidas con vigencia y generar alertas operativas.
+
+**Por qué:** es uno de los mayores valores del sistema y una de las reglas más delicadas.
+
+**Tareas:**
+
+- [ ] **F5-T1** — Modelar medida, alcance y vigencia.
+- [ ] **F5-T2** — Registrar medida cautelar.
+- [ ] **F5-T3** — Calcular vigencia híbrida: fecha de término + estado.
+- [ ] **F5-T4** — Generar alerta operativa.
+- [ ] **F5-T5** — Restringir campos judiciales según rol.
+- [ ] **F5-T6** — Probar vencimiento, vigencia, alerta y acceso denegado.
+
+**Entregable:** alerta visible para el usuario autorizado.
+
+**Criterio de salida:**
+
+- Una medida vencida no aparece como vigente.
+- Una medida vigente genera alerta.
+- Un guardia ve la alerta, pero no RUC/RIT.
+- El cambio de estado queda auditado.
+
+**Conceptos que debes poder explicar:**
+
+- Qué es vigencia y por qué no basta una fecha.
+- Qué es un dato sensible.
+- Qué es redacción de campos.
+- Qué es una alerta derivada y cuándo conviene persistirla.
+
+**Tiempo estimado:** 1 a 2 semanas.
+
+---
+
+### Fase 6 — Documentos y seguimiento jurídico *(opcional según plazo)*
+
+**Objetivo:** asociar documentos privados y registrar seguimiento jurídico.
+
+**Por qué:** completa el valor operativo, pero puede postergarse si el tiempo aprieta.
+
+**Tareas:**
+
+- [ ] **F6-T1** — Cerrar D-003 con un ADR.
+- [ ] **F6-T2** — Modelar metadata de documentos.
+- [ ] **F6-T3** — Implementar carga y descarga privada.
+- [ ] **F6-T4** — Validar permisos y URLs firmadas.
+- [ ] **F6-T5** — Implementar seguimiento jurídico.
+- [ ] **F6-T6** — Probar acceso, descarga y restricciones.
+
+**Entregable:** documentos asociados a casos con acceso controlado.
+
+**Criterio de salida:**
+
+- Un archivo no es público.
+- Solo quien tiene permiso puede descargarlo.
+- La descarga queda auditada.
+- El seguimiento jurídico solo lo gestiona el rol autorizado.
+
+**Conceptos que debes poder explicar:**
+
+- Por qué no se guardan archivos binarios en la base de datos.
+- Qué es un storage privado.
+- Qué es una URL firmada.
+- Qué es un acuerdo de tratamiento de datos.
+
+**Tiempo estimado:** 1 a 2 semanas.
+
+---
+
+### Fase 7 — Auditoría, reportes y administración *(opcional según plazo)*
+
+**Objetivo:** dar visibilidad y control administrativo.
+
+**Tareas:**
+
+- [ ] **F7-T1** — Vista de auditoría con filtros.
+- [ ] **F7-T2** — Reportes básicos por sucursal y sujeto.
+- [ ] **F7-T3** — Administración de usuarios.
+- [ ] **F7-T4** — Desactivación lógica de usuarios.
+- [ ] **F7-T5** — Pruebas de permisos y trazabilidad.
+
+**Entregable:** módulo de administración y auditoría.
+
+**Criterio de salida:**
+
+- Se puede responder quién, cuándo y qué cambió.
+- Un usuario no puede modificarse a sí mismo sus permisos.
+- Los reportes respetan el aislamiento por empresa.
+
+**Tiempo estimado:** 1 semana.
+
+---
+
+### Fase 8 — Calidad, seguridad y despliegue
+
+**Objetivo:** preparar el sistema para una demo seria o un piloto.
+
+**Tareas:**
+
+- [ ] **F8-T1** — Tests unitarios de reglas de dominio.
+- [ ] **F8-T2** — Tests de integración con PostgreSQL.
+- [ ] **F8-T3** — Tests E2E de los flujos críticos.
+- [ ] **F8-T4** — Revisión de seguridad: IDOR, permisos, secretos, logs.
+- [ ] **F8-T5** — CI/CD completo.
+- [ ] **F8-T6** — Ambiente de staging.
+- [ ] **F8-T7** — Backups y prueba de restauración.
+- [ ] **F8-T8** — Logs estructurados y manejo de errores.
+- [ ] **F8-T9** — Prueba de rendimiento básica.
+
+**Entregable:** sistema desplegado y verificable.
+
+**Criterio de salida:**
+
+- Pipeline en verde.
+- Tests críticos pasan.
+- No hay secretos en el repositorio.
+- Existe un entorno de demo.
+- Se puede restaurar un backup.
+
+**Conceptos que debes poder explicar:**
+
+- Pirámide de tests.
+- Qué es un test de integración.
+- Qué es un test E2E.
+- Qué es un pipeline.
+- Qué es un backup y por qué hay que probar la restauración.
+
+**Tiempo estimado:** 1 a 2 semanas.
+
+---
+
+### Fase 9 — Piloto, evaluación y presentación
+
+**Objetivo:** demostrar valor con evidencia, no solo con opiniones.
+
+**Tareas:**
+
+- [ ] **F9-T1** — Crear dataset sintético realista.
+- [ ] **F9-T2** — Diseñar guion de validación con usuarios.
+- [ ] **F9-T3** — Medir tiempo de búsqueda, duplicados, alertas y usabilidad.
+- [ ] **F9-T4** — Redactar documento de título o informe de práctica.
+- [ ] **F9-T5** — Grabar video demo y escribir manual de usuario.
+- [ ] **F9-T6** — Preparar presentación.
+- [ ] **F9-T7** — Gestionar acuerdo de piloto y revisión legal.
+
+**Entregable:** demo, métricas y documento final.
+
+**Criterio de salida:**
+
+- La demo cuenta una historia completa.
+- Hay métricas antes/después.
+- Las limitaciones están reconocidas.
+- El trabajo futuro está claro.
+
+**Conceptos que debes poder explicar:**
+
+- Diferencia entre demostración y evaluación.
+- Qué es una métrica de usabilidad.
+- Qué es un sesgo y cómo evitarlo.
+- Qué es un acuerdo de confidencialidad.
+
+**Tiempo estimado:** 1 a 2 semanas.
+
+---
+
+## 7. Próximas 10 tareas en orden
+
+1. **F0-T7** — Escribir el project charter.
+2. **F0-T8** — Crear ADRs iniciales.
+3. **F0-T9** — Crear CI.
+4. **F0-T10** — Revisar convenciones de nombres, rutas y commits.
+5. **F0-T11** — Evaluar actualización de Next.js y dependencias vulnerables.
+6. **F1-T1** — Definir el modelo lógico.
+7. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
+8. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
+9. **F1-T4** — Escribir `schema.prisma`.
+10. **F1-T5** — Crear la primera migración.
+
+---
+
+## 8. Definition of Done
+
+Una tarea se considera terminada solo si cumple:
+
+- [ ] El cambio está implementado y es comprensible.
+- [ ] `npm run build` pasa.
+- [ ] `npm run lint` no tiene errores.
+- [ ] `npx tsc --noEmit` pasa.
+- [ ] Los tests nuevos pasan.
+- [ ] Se probó manualmente el flujo afectado.
+- [ ] No se agregaron secretos ni datos reales.
+- [ ] Los permisos se validan en el servidor.
+- [ ] La acción relevante queda auditada.
+- [ ] La documentación o el estado de pausa se actualizaron.
+- [ ] El commit tiene un mensaje descriptivo.
+
+---
+
+## 9. Convenciones
+
+### 9.1 Nombres
+
+- Rutas en minúscula: `/dashboard`, no `/Dashboard`.
+- Componentes en PascalCase: `LoginForm`, `SubjectCard`.
+- Dominio en español sin tildes ni `ñ` en identificadores: `Sujeto`, `MedidaCautelar`, `contrasena`.
+- Textos visibles en español correcto.
+- Un archivo, una responsabilidad.
+
+### 9.2 Commits
+
+Formato sugerido:
+
+```text
+feat: agregar búsqueda de sujetos
+fix: corregir layout vacío del dashboard
+docs: crear plan de trabajo
+test: cubrir cálculo de reincidencia
+refactor: separar servicio de casos
+chore: configurar CI
+```
+
+### 9.3 Ramas
+
+Para un proyecto individual:
+
+```text
+main        -> siempre estable
+feat/...    -> nueva funcionalidad
+fix/...     -> corrección
+docs/...    -> documentación
+```
+
+### 9.4 Código
+
+- Server Components por defecto.
+- `"use client"` solo cuando haya interacción real.
+- Validación con Zod en el límite del servidor.
+- Errores tipados y mensajes claros.
+- No mostrar detalles internos al usuario.
+- No registrar datos personales en logs.
+
+---
+
+## 10. Comandos útiles
+
+```bash
+# Desarrollo
+npm run dev
+
+# Verificaciones
+npm run build
+npm run lint
+npx tsc --noEmit
+
+# Git
+git status
+git diff
+git log --oneline -10
+
+# Futuro (cuando exista Prisma)
+npx prisma migrate dev
+npx prisma generate
+npx prisma studio
+npx prisma db seed
+```
+
+---
+
+## 11. Glosario mínimo
+
+| Término | Significado simple |
+|---|---|
+| **Dominio** | Las reglas y conceptos del negocio, no la tecnología |
+| **Caso de uso** | Una acción completa del sistema, por ejemplo “buscar sujeto” |
+| **Migración** | Un cambio versionado en la estructura de la base de datos |
+| **Seed** | Datos iniciales de prueba |
+| **Constraint** | Regla que la base de datos obliga a cumplir |
+| **Índice** | Estructura que acelera búsquedas |
+| **Soft delete** | Marcar como eliminado sin borrar físicamente |
+| **RBAC** | Control de acceso basado en roles |
+| **Tenant** | Empresa u organización dueña de los datos |
+| **Auditoría** | Registro de quién hizo qué y cuándo |
+| **ADR** | Documento que registra una decisión técnica |
+| **CI** | Verificación automática en cada cambio |
+| **E2E** | Prueba que simula un usuario real de principio a fin |
+| **IDOR** | Vulnerabilidad por acceder a datos ajenos cambiando un ID |
+
+---
+
+## 12. Riesgos del proyecto
+
+| Riesgo | Impacto | Mitigación |
+|---|---|---|
+| Datos personales o judiciales expuestos | Muy alto | RBAC, aislamiento por empresa, auditoría, revisión legal |
+| Alcance demasiado amplio | Alto | MVP cerrado y recorte explícito |
+| Dependencia de un retail | Alto | Caso simulado y validación con expertos |
+| Modelo de datos incompleto | Alto | Fase 1 antes de la UI |
+| Build roto | Medio | CI obligatoria |
+| Archivos locales en serverless | Medio | Object storage |
+| Falta de tests de permisos | Alto | Tests de autorización e IDOR |
+| Historial Git pobre | Medio | Commits pequeños y descriptivos |
+
+---
+
+## 13. Bitácora de sesiones
+
+> Agregar una entrada por sesión. No borrar las anteriores.
+
+### 2026-10-30 — Análisis inicial y creación del plan
+
+- Se revisó la estructura completa del proyecto, la documentación y el código.
+- Se ejecutaron `npm run build`, `npm run lint` y `npx tsc --noEmit`.
+- Resultado: build roto por `app/Dashboard/layout.tsx` vacío; typecheck con 2 errores; lint con 1 advertencia.
+- Se identificaron contradicciones en roles, medidas cautelares y reincidencia.
+- Se definió la ruta de fases 0 a 9.
+- Se creó este documento como fuente de verdad para retomar el trabajo.
+- No se modificó el código de la aplicación.
+- Próxima tarea: **F0-T1 — Reparar el build**.
+
+### 2026-10-30 — Fase 0: línea base técnica
+
+- Se reparó `app/Dashboard/layout.tsx` con un layout mínimo válido que devuelve `children`.
+- Se tipó el evento del formulario de login con `FormEvent<HTMLFormElement>`.
+- Se eliminó `"use client"` y la función muerta `ingresar` de la landing; se corrigió `active:scale-95`.
+- Se actualizó la metadata a `SIGED`, `es-CL` y una descripción real.
+- Se actualizó el README, el nombre del paquete a `siged` y `engines.node >=20.9.0`.
+- Verificación final: build ✅, typecheck ✅, lint ✅.
+- `npm audit --omit=dev` reporta 6 vulnerabilidades: 1 crítica, 4 altas y 1 moderada. No se actualizó automáticamente; queda F0-T11.
+- Próxima tarea: **F0-T6 — Resolver D-001, D-004, D-005 y D-006**.
+
+### 2026-10-30 — Fase 0: reglas de negocio unificadas
+
+- Se confirmaron las decisiones D-001, D-004, D-005 y D-006.
+- Se creó `docs/08_Reglas_Negocio_Unificadas.md` como fuente de verdad.
+- Se definió una sola empresa con sucursales y `empresa_id` desde el inicio.
+- Se unificó la matriz de roles y permisos.
+- Se definió reincidencia como 3+ casos `CONFIRMADO` o `CERRADO`.
+- Se definió que una medida cautelar apunta a una persona o a una sucursal, con un solo destinatario por medida.
+- Se marcaron los documentos 03, 04 y 05 con notas hacia el documento vigente.
+- Próxima tarea: **F0-T7 — Escribir el project charter**.
+
+---
+
+## 14. Historial del documento
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0 | 2026-10-30 | Creación del plan de trabajo, fases, protocolo y bitácora |
+| 1.1 | 2026-10-30 | Fase 0: build, typecheck y lint en verde; tareas F0-T1 a F0-T5 completadas; F0-T11 agregada |
+| 1.2 | 2026-10-30 | D-001, D-004, D-005 y D-006 resueltas; documento 08 creado; F0-T6 completada |

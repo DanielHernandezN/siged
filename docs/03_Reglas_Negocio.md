@@ -1,5 +1,9 @@
 # SIGED - Reglas de Negocio v1.0
 
+> ⚠️ **Documento histórico.** Las reglas vigentes y unificadas del MVP están en
+> [`08_Reglas_Negocio_Unificadas.md`](./08_Reglas_Negocio_Unificadas.md).
+> Si hay contradicción, prevalece el documento 08.
+
 ## 1. Propósito
 
 Este documento define las reglas de negocio que rigen el funcionamiento de SIGED, con el fin de asegurar consistencia operativa, trazabilidad, control de accesos y cumplimiento de los procesos de seguridad y seguimiento jurídico del sistema.

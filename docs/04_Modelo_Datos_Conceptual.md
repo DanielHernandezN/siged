@@ -1,5 +1,9 @@
 # SIGED - Modelo de Datos Conceptual v1.0
 
+> **Nota:** este documento es conceptual. Las reglas vigentes del MVP están en
+> [`08_Reglas_Negocio_Unificadas.md`](./08_Reglas_Negocio_Unificadas.md).
+> El modelo lógico se definirá en la Fase 1 del plan de trabajo.
+
 ## Estado
 
 Documento consolidado para la etapa de análisis y diseño previo al desarrollo del MVP.

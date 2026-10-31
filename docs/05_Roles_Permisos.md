@@ -1,5 +1,9 @@
 # SIGED - Roles y Permisos v1.0
 
+> ⚠️ **Documento histórico.** La matriz vigente y unificada está en
+> [`08_Reglas_Negocio_Unificadas.md`](./08_Reglas_Negocio_Unificadas.md).
+> Si hay contradicción, prevalece el documento 08.
+
 ## Objetivo
 
 Definir los niveles de acceso y permisos de los usuarios dentro de SIGED, garantizando que cada cargo pueda realizar únicamente las acciones correspondientes a sus funciones.
