@@ -1,11 +1,6 @@
-"use client";
 import Link from "next/link";
 
 export default function Home() {
-
-
-  function ingresar() {
-}
   return (
     <main className="
     flex 
@@ -28,7 +23,7 @@ export default function Home() {
         font-bold 
         py-2 px-4 
         border border-blue-200
-        active: scale-95
+        active:scale-95
         rounded">
         Ingresar        
         </Link>

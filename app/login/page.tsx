@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 export default function Home() {
 
   const [usuario, setUsuario] = useState("");
   const [contraseña, setContraseña] = useState("");
-  function ingresar(event){
-  event.preventDefault();
+  function ingresar(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
   }
     return( 
         

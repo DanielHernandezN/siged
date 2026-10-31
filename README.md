@@ -1,38 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SIGED
 
-## Getting Started
+**Sistema de Gestión de Eventos Delictuales en Retail.**
 
-First, run the development server:
+Plataforma para centralizar el registro y la consulta de eventos delictuales en empresas de retail, con foco en la identificación de reincidencia, el seguimiento de medidas cautelares y la trazabilidad de la información.
+
+> Proyecto académico y base de un posible piloto en retail. Actualmente se encuentra en la **Fase 0 — Orden y línea base** del plan de trabajo.
+
+---
+
+## Estado actual
+
+| Área | Estado |
+|---|---|
+| Build de producción | ✅ Funciona |
+| TypeScript | ✅ Sin errores |
+| ESLint | ✅ Sin errores ni advertencias |
+| Landing y login | ✅ UI inicial |
+| Base de datos | ❌ Pendiente |
+| Autenticación real | ❌ Pendiente |
+| RBAC y permisos | ❌ Pendiente |
+| Tests | ❌ Pendientes |
+| CI | ❌ Pendiente |
+| Dependencias | ⚠️ Revisar `npm audit` (1 crítica en Next.js) |
+
+El login actual **no autentica**: solo captura los campos y evita el envío del formulario. La base de datos, la sesión y los permisos se implementarán en las siguientes fases.
+
+---
+
+## Requisitos
+
+- Node.js **20.9.0 o superior**.
+- npm.
+
+Versión usada durante el desarrollo inicial: Node.js `v26.12.0`, npm `11.20.0`.
+
+---
+
+## Instalación y ejecución
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts disponibles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # Servidor de desarrollo
+npm run build    # Build de producción
+npm run start    # Servir el build
+npm run lint     # Análisis estático
+npx tsc --noEmit # Verificación de tipos
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura del proyecto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+siged/
+├── app/                    # Rutas de Next.js (App Router)
+│   ├── layout.tsx          # Layout raíz y metadata
+│   ├── page.tsx            # Landing "/"
+│   ├── globals.css         # Tailwind y variables globales
+│   ├── login/              # Formulario de inicio de sesión
+│   └── Dashboard/          # Placeholder del panel principal
+├── components/             # Componentes compartidos (aún por implementar)
+├── constants/              # Constantes del proyecto
+├── docs/                   # Documentación de negocio, diseño y plan de trabajo
+├── public/                 # Assets estáticos
+└── package.json
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+La estructura objetivo, con módulos por funcionalidad, se definirá en las fases de datos y autenticación.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentación
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El documento principal para retomar el trabajo es:
 
+- [`docs/PLAN_DE_TRABAJO.md`](docs/PLAN_DE_TRABAJO.md) — fases, tareas, estado de pausa, decisiones pendientes y bitácora.
 
+Documentos de negocio y diseño:
+
+- [`docs/01_Vision_Proyectyo.md`](docs/01_Vision_Proyectyo.md)
+- [`docs/02_analisis_negocio.md`](docs/02_analisis_negocio.md)
+- [`docs/03_Reglas_Negocio.md`](docs/03_Reglas_Negocio.md)
+- [`docs/04_Modelo_Datos_Conceptual.md`](docs/04_Modelo_Datos_Conceptual.md)
+- [`docs/05_Roles_Permisos.md`](docs/05_Roles_Permisos.md)
+- [`docs/06_Arquitectura.md`](docs/06_Arquitectura.md)
+- [`docs/07_Decisiones_Tecnicas.md`](docs/07_Decisiones_Tecnicas.md)
+- [`docs/08_Reglas_Negocio_Unificadas.md`](docs/08_Reglas_Negocio_Unificadas.md) — fuente de verdad vigente
+
+`docs/PROYECTO_RUTA.md` se conserva como registro histórico de la primera sesión.
+
+---
+
+## Idea central
+
+> ¿Quién es esta persona, qué historial tiene en la empresa, tiene una medida cautelar vigente y es reincidente?
+
+El MVP debe responder esa pregunta en segundos, con permisos por rol y trazabilidad completa.
+
+---
+
+## Próximos pasos
+
+1. Resolver las decisiones de alcance, roles, reincidencia y medidas cautelares.
+2. Definir el modelo de datos y la base PostgreSQL.
+3. Implementar autenticación y RBAC.
+4. Construir la primera rebanada vertical: búsqueda y ficha de sujeto.
+5. Agregar tests, CI y despliegue.
+
+El detalle y el orden exacto están en `docs/PLAN_DE_TRABAJO.md`.
