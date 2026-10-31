@@ -3,10 +3,10 @@
 > **Este es el documento de continuidad del proyecto.**
 > Al iniciar cualquier sesión, se lee este archivo primero. No se empieza desde cero.
 >
-> **Última actualización:** 2026-10-30
+> **Última actualización:** 2026-10-31
 > **Fase actual:** Fase 0 — Orden y línea base
-> **Próxima tarea:** F0-T7 — Escribir el project charter
-> **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Faltan charter, ADRs, CI y revisión de dependencias.
+> **Próxima tarea:** F0-T8 — Crear ADRs iniciales
+> **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Charter creado. Faltan ADRs, CI y revisión de dependencias.
 
 ---
 
@@ -16,11 +16,11 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 
 | Campo | Valor |
 |---|---|
-| Fecha de la última sesión | 2026-10-30 |
+| Fecha de la última sesión | 2026-10-31 |
 | Fase actual | Fase 0 — Orden y línea base |
-| Última tarea completada | F0-T6 — Reglas de negocio unificadas |
+| Última tarea completada | F0-T7 — Project charter |
 | Tarea en curso | Ninguna |
-| Próxima tarea | F0-T7 — Escribir el project charter |
+| Próxima tarea | F0-T8 — Crear ADRs iniciales |
 | Build (`npm run build`) | ✅ Pasa |
 | Typecheck (`npx tsc --noEmit`) | ✅ Sin errores |
 | Lint (`npm run lint`) | ✅ Sin errores ni advertencias |
@@ -31,6 +31,7 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 | CI | ❌ No existe |
 | Decisiones base | ✅ D-001, D-004, D-005 y D-006 resueltas |
 | Documento de reglas | ✅ `docs/08_Reglas_Negocio_Unificadas.md` |
+| Project charter | ✅ `docs/09_Project_Charter.md` |
 
 **Regla:** no se avanza a la Fase 1 mientras el build, el typecheck y el lint no estén en verde.
 
@@ -238,7 +239,7 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 - [x] **F0-T4** — Corregir metadata: `title: "SIGED"`, `lang="es-CL"`, descripción real.
 - [x] **F0-T5** — Actualizar `README.md`, nombre del paquete a `siged` y `engines.node >=20.9.0`.
 - [x] **F0-T6** — Resolver D-001, D-004, D-005 y D-006 en `docs/08_Reglas_Negocio_Unificadas.md`.
-- [ ] **F0-T7** — Escribir un project charter de una página: problema, usuarios, alcance, fuera de alcance, métricas.
+- [x] **F0-T7** — Escribir un project charter de una página: problema, usuarios, alcance, fuera de alcance, métricas.
 - [ ] **F0-T8** — Crear ADRs iniciales: stack, autenticación, multi-tenancy y almacenamiento.
 - [ ] **F0-T9** — Crear CI mínima: instalar, lint, typecheck y build.
 - [ ] **F0-T10** — Revisar convenciones de nombres, rutas y commits.
@@ -761,6 +762,14 @@ npx prisma db seed
 - Se marcaron los documentos 03, 04 y 05 con notas hacia el documento vigente.
 - Próxima tarea: **F0-T7 — Escribir el project charter**.
 
+### 2026-10-31 — Fase 0: project charter
+
+- Se ejecutaron `npm run build`, `npm run lint` y `npx tsc --noEmit`: todo en verde, coincide con lo documentado.
+- Se creó `docs/09_Project_Charter.md` (una página): problema, usuarios, objetivo, alcance MVP, fuera de alcance, métricas, supuestos y criterio de recorte.
+- Contenido alineado con `01_Vision_Proyectyo.md` y `08_Reglas_Negocio_Unificadas.md` (D-001, D-004, D-005, D-006).
+- No se tocó código de la aplicación.
+- Próxima tarea: **F0-T8 — Crear ADRs iniciales**.
+
 ---
 
 ## 14. Historial del documento
@@ -770,3 +779,4 @@ npx prisma db seed
 | 1.0 | 2026-10-30 | Creación del plan de trabajo, fases, protocolo y bitácora |
 | 1.1 | 2026-10-30 | Fase 0: build, typecheck y lint en verde; tareas F0-T1 a F0-T5 completadas; F0-T11 agregada |
 | 1.2 | 2026-10-30 | D-001, D-004, D-005 y D-006 resueltas; documento 08 creado; F0-T6 completada |
+| 1.3 | 2026-10-31 | Project charter creado en documento 09; F0-T7 completada |
