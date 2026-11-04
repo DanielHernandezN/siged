@@ -3,10 +3,11 @@
 > **Este es el documento de continuidad del proyecto.**
 > Al iniciar cualquier sesión, se lee este archivo primero. No se empieza desde cero.
 >
-> **Última actualización:** 2026-10-31
+> **Última actualización:** 2026-11-04
 > **Fase actual:** Fase 0 — Orden y línea base
 > **Próxima tarea:** F0-T8 — Crear ADRs iniciales
 > **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Charter creado. Faltan ADRs, CI y revisión de dependencias.
+> **Nota:** este es el ÚNICO documento de inicio. `docs/PROYECTO_RUTA.md` (histórico 2026-10-19) y `docs/avance diario.md` fueron unificados aquí el 2026-11-04 y eliminados para evitar confusión.
 
 ---
 
@@ -16,11 +17,11 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 
 | Campo | Valor |
 |---|---|
-| Fecha de la última sesión | 2026-10-31 |
+| Fecha de la última sesión | 2026-11-04 |
 | Fase actual | Fase 0 — Orden y línea base |
-| Última tarea completada | F0-T7 — Project charter |
+| Última tarea completada | F0-T8 — ADRs iniciales |
 | Tarea en curso | Ninguna |
-| Próxima tarea | F0-T8 — Crear ADRs iniciales |
+| Próxima tarea | F0-T9 — Crear CI mínima |
 | Build (`npm run build`) | ✅ Pasa |
 | Typecheck (`npx tsc --noEmit`) | ✅ Sin errores |
 | Lint (`npm run lint`) | ✅ Sin errores ni advertencias |
@@ -30,6 +31,7 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 | Tests | ❌ No existen |
 | CI | ❌ No existe |
 | Decisiones base | ✅ D-001, D-004, D-005 y D-006 resueltas |
+| ADRs iniciales | ✅ 001 (stack), 002 (auth propuesto), 003 (empresa_id), 004 (documentos propuesto) en `docs/adr/` |
 | Documento de reglas | ✅ `docs/08_Reglas_Negocio_Unificadas.md` |
 | Project charter | ✅ `docs/09_Project_Charter.md` |
 
@@ -240,7 +242,7 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 - [x] **F0-T5** — Actualizar `README.md`, nombre del paquete a `siged` y `engines.node >=20.9.0`.
 - [x] **F0-T6** — Resolver D-001, D-004, D-005 y D-006 en `docs/08_Reglas_Negocio_Unificadas.md`.
 - [x] **F0-T7** — Escribir un project charter de una página: problema, usuarios, alcance, fuera de alcance, métricas.
-- [ ] **F0-T8** — Crear ADRs iniciales: stack, autenticación, multi-tenancy y almacenamiento.
+- [x] **F0-T8** — Crear ADRs iniciales: stack, autenticación, multi-tenancy y almacenamiento.
 - [ ] **F0-T9** — Crear CI mínima: instalar, lint, typecheck y build.
 - [ ] **F0-T10** — Revisar convenciones de nombres, rutas y commits.
 - [ ] **F0-T11** — Evaluar y aplicar actualización de Next.js y dependencias vulnerables (`npm audit`), verificando build y pruebas después.
@@ -588,16 +590,16 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 
 ## 7. Próximas 10 tareas en orden
 
-1. **F0-T7** — Escribir el project charter.
-2. **F0-T8** — Crear ADRs iniciales.
-3. **F0-T9** — Crear CI.
-4. **F0-T10** — Revisar convenciones de nombres, rutas y commits.
-5. **F0-T11** — Evaluar actualización de Next.js y dependencias vulnerables.
-6. **F1-T1** — Definir el modelo lógico.
-7. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
-8. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
-9. **F1-T4** — Escribir `schema.prisma`.
-10. **F1-T5** — Crear la primera migración.
+1. **F0-T9** — Crear CI.
+2. **F0-T10** — Revisar convenciones de nombres, rutas y commits.
+3. **F0-T11** — Evaluar actualización de Next.js y dependencias vulnerables.
+4. **F1-T1** — Definir el modelo lógico.
+5. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
+6. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
+7. **F1-T4** — Escribir `schema.prisma`.
+8. **F1-T5** — Crear la primera migración.
+9. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
+10. **F1-T7** — Crear ERD y diccionario de datos.
 
 ---
 
@@ -770,6 +772,41 @@ npx prisma db seed
 - No se tocó código de la aplicación.
 - Próxima tarea: **F0-T8 — Crear ADRs iniciales**.
 
+### 2026-11-04 — Fase 0: ADRs iniciales (F0-T8)
+
+- Verificaciones previas: `npm run build` ✅, `npm run lint` ✅, `npx tsc --noEmit` ✅ (exit 0). Coincide con estado documentado.
+- Se creó `docs/adr/` con índice + 4 ADRs en formato contexto → opciones → decisión → consecuencias:
+  - `001-stack-monolito.md` (Aceptado): monolito Next.js 16.2.4 + PG + Prisma.
+  - `002-autenticacion.md` (Propuesto): propia con Argon2id + cookies httpOnly, se cierra en F2-T1; alternativa Auth.js evaluada.
+  - `003-multitenancy-empresa.md` (Aceptado): formaliza D-001, `empresa_id` desde el inicio.
+  - `004-almacenamiento-documentos.md` (Propuesto): metadata en BD + storage privado, se cierra en F6-T1.
+- No se tocó código de `app/`; solo docs. Sin riesgo de romper build.
+- Próxima tarea: **F0-T9 — Crear CI mínima**.
+
+### Día 1 — Arquitectura y React (unificado desde `avance diario.md`)
+
+**Aprendí:**
+
+- Next.js administra las rutas.
+- La carpeta define la URL.
+- `page.tsx` representa el contenido de la ruta.
+- `layout.tsx` envuelve las páginas y evita repetir código.
+- React utiliza JSX, que luego transforma internamente.
+- HTML no tiene memoria.
+- React utiliza el State para almacenar información temporal.
+- La base de datos almacena información permanente.
+
+**Reflexión:**
+
+Comprendí que una aplicación web no es solamente HTML. Cada tecnología tiene una responsabilidad distinta: Next.js organiza las rutas, React construye la interfaz y el State mantiene los datos temporales hasta que se envían al servidor.
+
+### 2026-10-19 — Registro histórico (unificado desde `PROYECTO_RUTA.md`, archivo eliminado)
+
+- Primera sesión de análisis: se detectó `app/Dashboard/layout.tsx` vacío que rompía `/Dashboard`, 5 componentes vacíos y `constants/menu.ts` vacío.
+- Login sin auth real (solo `preventDefault`), sin `prisma/`, sin middleware, sin API.
+- Stack decidido: Next.js 16 + React 19 + Tailwind 4 + PostgreSQL + Prisma + RBAC + auditoría + soft delete.
+- Este resumen reemplaza al archivo original para mantener un solo documento de inicio.
+
 ---
 
 ## 14. Historial del documento
@@ -780,3 +817,5 @@ npx prisma db seed
 | 1.1 | 2026-10-30 | Fase 0: build, typecheck y lint en verde; tareas F0-T1 a F0-T5 completadas; F0-T11 agregada |
 | 1.2 | 2026-10-30 | D-001, D-004, D-005 y D-006 resueltas; documento 08 creado; F0-T6 completada |
 | 1.3 | 2026-10-31 | Project charter creado en documento 09; F0-T7 completada |
+| 1.4 | 2026-11-04 | Unificación: `avance diario.md` y `PROYECTO_RUTA.md` integrados aquí y eliminados; se corrige sección 7 (empieza en F0-T8); este archivo queda como único documento de inicio |
+| 1.5 | 2026-11-04 | F0-T8 completada: `docs/adr/` con 001-004 creados; estado de pausa y §7 actualizados a F0-T9 |

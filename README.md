@@ -95,7 +95,7 @@ Documentos de negocio y diseño:
 - [`docs/07_Decisiones_Tecnicas.md`](docs/07_Decisiones_Tecnicas.md)
 - [`docs/08_Reglas_Negocio_Unificadas.md`](docs/08_Reglas_Negocio_Unificadas.md) — fuente de verdad vigente
 
-`docs/PROYECTO_RUTA.md` se conserva como registro histórico de la primera sesión.
+`docs/PROYECTO_RUTA.md` y `docs/avance diario.md` fueron unificados en `PLAN_DE_TRABAJO.md` (v1.4, 2026-11-04) y eliminados para tener un solo documento de inicio.
 
 ---
 
