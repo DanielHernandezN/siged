@@ -5,8 +5,8 @@
 >
 > **Última actualización:** 2026-12-01
 > **Fase actual:** Fase 0 — Orden y línea base
-> **Próxima tarea:** F0-T10 — Revisar convenciones de nombres, rutas y commits
-> **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Charter y ADRs creados. CI mínima en verde en GitHub. Falta revisar dependencias vulnerables.
+> **Próxima tarea:** F0-T11 — Evaluar y aplicar actualización de dependencias vulnerables
+> **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Charter y ADRs creados. CI en verde. Convenciones aplicadas: rutas en minúscula, `LoginPage` y `contrasena`. Falta revisar dependencias vulnerables.
 > **Nota:** este es el ÚNICO documento de inicio. `docs/PROYECTO_RUTA.md` (histórico 2026-10-19) y `docs/avance diario.md` fueron unificados aquí el 2026-11-04 y eliminados para evitar confusión.
 
 ---
@@ -19,9 +19,9 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 |---|---|
 | Fecha de la última sesión | 2026-12-01 |
 | Fase actual | Fase 0 — Orden y línea base |
-| Última tarea completada | F0-T9 — CI mínima |
+| Última tarea completada | F0-T10 — Convenciones de nombres, rutas y commits |
 | Tarea en curso | Ninguna |
-| Próxima tarea | F0-T10 — Revisar convenciones de nombres, rutas y commits |
+| Próxima tarea | F0-T11 — Evaluar y aplicar actualización de dependencias vulnerables |
 | Build (`npm run build`) | ✅ Pasa |
 | Typecheck (`npx tsc --noEmit`) | ✅ Sin errores |
 | Lint (`npm run lint`) | ✅ Sin errores ni advertencias |
@@ -162,7 +162,7 @@ Si el tiempo no alcanza:
 
 | Verificación | Resultado | Detalle |
 |---|---|---|
-| `npm run build` | ✅ Pasa | Compila y genera las rutas `/`, `/login` y `/Dashboard` |
+| `npm run build` | ✅ Pasa | Compila y genera las rutas `/`, `/login` y `/dashboard` |
 | `npx tsc --noEmit` | ✅ Sin errores | Layout corregido y evento del login tipado |
 | `npm run lint` | ✅ Sin errores ni advertencias | Código muerto eliminado |
 | `npm audit --omit=dev` | ⚠️ 6 vulnerabilidades | 1 crítica; `npm audit` sugiere Next.js `16.4.6` |
@@ -174,7 +174,7 @@ Si el tiempo no alcanza:
 
 ### 4.2 Archivos vacíos o incompletos
 
-- `app/Dashboard/layout.tsx` — corregido con un layout mínimo válido.
+- `app/dashboard/layout.tsx` — corregido con un layout mínimo válido.
 - `components/Button.tsx` — vacío.
 - `components/DashboardLayout.tsx` — vacío.
 - `components/Footer.tsx` — vacío.
@@ -186,8 +186,6 @@ Si el tiempo no alcanza:
 
 - Documentos de negocio con contradicciones de roles, medidas y reincidencia.
 - Modelo de datos solo conceptual.
-- Ruta `/Dashboard` con mayúscula.
-- Función `Home` usada como login.
 - Historial de Git con mensajes poco descriptivos.
 - Sin `.env.example`, sin `.nvmrc`, sin Prettier.
 - Dependencias vulnerables según `npm audit`; evaluar actualización de Next.js (`16.4.6` disponible).
@@ -245,7 +243,7 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 - [x] **F0-T7** — Escribir un project charter de una página: problema, usuarios, alcance, fuera de alcance, métricas.
 - [x] **F0-T8** — Crear ADRs iniciales: stack, autenticación, multi-tenancy y almacenamiento.
 - [x] **F0-T9** — Crear CI mínima: instalar, lint, typecheck y build (`.github/workflows/ci.yml`, Node 22).
-- [ ] **F0-T10** — Revisar convenciones de nombres, rutas y commits.
+- [x] **F0-T10** — Revisar convenciones: ruta `/dashboard` en minúscula, `LoginPage`, identificador `contrasena` y README actualizado.
 - [ ] **F0-T11** — Evaluar y aplicar actualización de Next.js y dependencias vulnerables (`npm audit`), verificando build y pruebas después.
 
 **Entregable:** proyecto que compila y documentación mínima de decisiones.
@@ -591,16 +589,16 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 
 ## 7. Próximas 10 tareas en orden
 
-1. **F0-T10** — Revisar convenciones de nombres, rutas y commits.
-2. **F0-T11** — Evaluar actualización de Next.js y dependencias vulnerables.
-3. **F1-T1** — Definir el modelo lógico.
-4. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
-5. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
-6. **F1-T4** — Escribir `schema.prisma`.
-7. **F1-T5** — Crear la primera migración.
-8. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
-9. **F1-T7** — Crear ERD y diccionario de datos.
-10. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
+1. **F0-T11** — Evaluar actualización de Next.js y dependencias vulnerables.
+2. **F1-T1** — Definir el modelo lógico.
+3. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
+4. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
+5. **F1-T4** — Escribir `schema.prisma`.
+6. **F1-T5** — Crear la primera migración.
+7. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
+8. **F1-T7** — Crear ERD y diccionario de datos.
+9. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
+10. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
 
 ---
 
@@ -794,6 +792,17 @@ npx prisma db seed
 - Push a `main` (`517e19f..dc30321`) y primer run de CI en GitHub: ✅ success (run `46768625200`, 2026-12-01). Con esto se cumple el criterio "CI ejecutándose en GitHub" de la Fase 0.
 - Próxima tarea: **F0-T10 — Revisar convenciones de nombres, rutas y commits**.
 
+### 2026-12-01 — Fase 0: convenciones de nombres y rutas (F0-T10)
+
+- Se revisó la estructura contra las convenciones del §9 del plan y se corrigieron tres violaciones concretas:
+  - Ruta `app/Dashboard/` renombrada a `app/dashboard/` (URL `/dashboard`, minúscula). Renombrado en dos pasos por la insensibilidad a mayúsculas de Windows.
+  - `app/login/page.tsx`: la función `Home` pasó a `LoginPage` para no duplicar el nombre de la landing.
+  - `app/login/page.tsx`: el identificador `contraseña`/`setContraseña` pasó a `contrasena`/`setContrasena` (sin `ñ`); el texto visible "Contraseña" no cambia.
+- `README.md`: CI marcada como ✅, árbol actualizado a `dashboard/` y próximos pasos reordenados.
+- No se tocó lógica de la aplicación; solo nombres, ruta y documentación.
+- Verificación: build ✅, lint ✅, typecheck ✅. Build genera `/`, `/login` y `/dashboard`.
+- Próxima tarea: **F0-T11 — Evaluar y aplicar actualización de dependencias vulnerables**.
+
 ### Día 1 — Arquitectura y React (unificado desde `avance diario.md`)
 
 **Aprendí:**
@@ -832,3 +841,4 @@ Comprendí que una aplicación web no es solamente HTML. Cada tecnología tiene 
 | 1.5 | 2026-11-04 | F0-T8 completada: `docs/adr/` con 001-004 creados; estado de pausa y §7 actualizados a F0-T9 |
 | 1.6 | 2026-12-01 | F0-T9 completada: CI mínima en `.github/workflows/ci.yml`; reanudación verificada; §7 avanza a F0-T10 |
 | 1.7 | 2026-12-01 | Push a `main` y primer run de CI en verde en GitHub (run 46768625200) |
+| 1.8 | 2026-12-01 | F0-T10 completada: `/dashboard` en minúscula, `LoginPage`, `contrasena`; README y §7 actualizados |

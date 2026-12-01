@@ -20,7 +20,7 @@ Plataforma para centralizar el registro y la consulta de eventos delictuales en 
 | Autenticación real | ❌ Pendiente |
 | RBAC y permisos | ❌ Pendiente |
 | Tests | ❌ Pendientes |
-| CI | ❌ Pendiente |
+| CI | ✅ GitHub Actions (lint, tipos y build) |
 | Dependencias | ⚠️ Revisar `npm audit` (1 crítica en Next.js) |
 
 El login actual **no autentica**: solo captura los campos y evita el envío del formulario. La base de datos, la sesión y los permisos se implementarán en las siguientes fases.
@@ -66,7 +66,7 @@ siged/
 │   ├── page.tsx            # Landing "/"
 │   ├── globals.css         # Tailwind y variables globales
 │   ├── login/              # Formulario de inicio de sesión
-│   └── Dashboard/          # Placeholder del panel principal
+│   └── dashboard/          # Placeholder del panel principal
 ├── components/             # Componentes compartidos (aún por implementar)
 ├── constants/              # Constantes del proyecto
 ├── docs/                   # Documentación de negocio, diseño y plan de trabajo
@@ -109,10 +109,10 @@ El MVP debe responder esa pregunta en segundos, con permisos por rol y trazabili
 
 ## Próximos pasos
 
-1. Resolver las decisiones de alcance, roles, reincidencia y medidas cautelares.
+1. Revisar y actualizar las dependencias vulnerables (`npm audit`).
 2. Definir el modelo de datos y la base PostgreSQL.
 3. Implementar autenticación y RBAC.
 4. Construir la primera rebanada vertical: búsqueda y ficha de sujeto.
-5. Agregar tests, CI y despliegue.
+5. Agregar tests y desplegar.
 
 El detalle y el orden exacto están en `docs/PLAN_DE_TRABAJO.md`.

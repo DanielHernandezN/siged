@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
-export default function Home() {
+export default function LoginPage() {
 
   const [usuario, setUsuario] = useState("");
-  const [contraseña, setContraseña] = useState("");
+  const [contrasena, setContrasena] = useState("");
   function ingresar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
   }
@@ -73,8 +73,8 @@ export default function Home() {
           </label>
         
           <input type="password" id="password" name="password" 
-          onChange={(event) => setContraseña (event.target.value)}
-          value={contraseña}
+          onChange={(event) => setContrasena(event.target.value)}
+          value={contrasena}
 
           required 
           className="block w-full px-3 py-2 text-sm 
