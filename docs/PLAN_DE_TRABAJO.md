@@ -6,7 +6,7 @@
 > **Última actualización:** 2026-12-01
 > **Fase actual:** Fase 0 — Orden y línea base
 > **Próxima tarea:** F0-T10 — Revisar convenciones de nombres, rutas y commits
-> **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Charter y ADRs creados. CI mínima configurada, pendiente el primer run en GitHub. Falta revisar dependencias vulnerables.
+> **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Charter y ADRs creados. CI mínima en verde en GitHub. Falta revisar dependencias vulnerables.
 > **Nota:** este es el ÚNICO documento de inicio. `docs/PROYECTO_RUTA.md` (histórico 2026-10-19) y `docs/avance diario.md` fueron unificados aquí el 2026-11-04 y eliminados para evitar confusión.
 
 ---
@@ -29,7 +29,7 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 | Base de datos | ❌ No existe |
 | Autenticación real | ❌ No existe |
 | Tests | ❌ No existen |
-| CI | ⚠️ `.github/workflows/ci.yml` creado; pendiente primer run en GitHub |
+| CI | ✅ En verde | Primer run de `.github/workflows/ci.yml` exitoso en GitHub (2026-12-01) |
 | Decisiones base | ✅ D-001, D-004, D-005 y D-006 resueltas |
 | ADRs iniciales | ✅ 001 (stack), 002 (auth propuesto), 003 (empresa_id), 004 (documentos propuesto) en `docs/adr/` |
 | Documento de reglas | ✅ `docs/08_Reglas_Negocio_Unificadas.md` |
@@ -166,7 +166,7 @@ Si el tiempo no alcanza:
 | `npx tsc --noEmit` | ✅ Sin errores | Layout corregido y evento del login tipado |
 | `npm run lint` | ✅ Sin errores ni advertencias | Código muerto eliminado |
 | `npm audit --omit=dev` | ⚠️ 6 vulnerabilidades | 1 crítica; `npm audit` sugiere Next.js `16.4.6` |
-| CI | ⚠️ Configurada | `.github/workflows/ci.yml`: `npm ci`, lint, typecheck y build |
+| CI | ✅ En verde | `.github/workflows/ci.yml`: `npm ci`, lint, typecheck y build (run 46768625200) |
 | Tests | ❌ No existen | No hay framework ni scripts |
 | Base de datos | ❌ No existe | Sin `prisma/`, sin migraciones |
 | Autenticación | ❌ No existe | Login solo hace `preventDefault` |
@@ -791,7 +791,7 @@ npx prisma db seed
 - `npm audit --omit=dev`: 6 vulnerabilidades (1 crítica, 4 altas, 1 moderada). La actualización sugerida por npm ahora es Next.js `16.4.6` (el plan decía `16.4.3`). Sigue como F0-T11.
 - Se creó `.github/workflows/ci.yml`: en cada push a `main` y en cada pull request ejecuta `npm ci`, `npm run lint`, `npx tsc --noEmit` y `npm run build` con Node 22, con cancelación de runs anteriores.
 - Verificación posterior: lint ✅, typecheck ✅, build ✅ (mismas 4 rutas).
-- Pendiente para cerrar el criterio de salida de Fase 0: hacer push y confirmar que el primer run de CI queda en verde en GitHub.
+- Push a `main` (`517e19f..dc30321`) y primer run de CI en GitHub: ✅ success (run `46768625200`, 2026-12-01). Con esto se cumple el criterio "CI ejecutándose en GitHub" de la Fase 0.
 - Próxima tarea: **F0-T10 — Revisar convenciones de nombres, rutas y commits**.
 
 ### Día 1 — Arquitectura y React (unificado desde `avance diario.md`)
@@ -831,3 +831,4 @@ Comprendí que una aplicación web no es solamente HTML. Cada tecnología tiene 
 | 1.4 | 2026-11-04 | Unificación: `avance diario.md` y `PROYECTO_RUTA.md` integrados aquí y eliminados; se corrige sección 7 (empieza en F0-T8); este archivo queda como único documento de inicio |
 | 1.5 | 2026-11-04 | F0-T8 completada: `docs/adr/` con 001-004 creados; estado de pausa y §7 actualizados a F0-T9 |
 | 1.6 | 2026-12-01 | F0-T9 completada: CI mínima en `.github/workflows/ci.yml`; reanudación verificada; §7 avanza a F0-T10 |
+| 1.7 | 2026-12-01 | Push a `main` y primer run de CI en verde en GitHub (run 46768625200) |
