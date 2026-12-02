@@ -4,9 +4,9 @@
 > Al iniciar cualquier sesión, se lee este archivo primero. No se empieza desde cero.
 >
 > **Última actualización:** 2026-12-01
-> **Fase actual:** Fase 0 — Orden y línea base
-> **Próxima tarea:** F0-T11 — Evaluar y aplicar actualización de dependencias vulnerables
-> **Estado:** en pausa. Build, typecheck y lint en verde. Decisiones D-001, D-004, D-005 y D-006 resueltas. Charter y ADRs creados. CI en verde. Convenciones aplicadas: rutas en minúscula, `LoginPage` y `contrasena`. Falta revisar dependencias vulnerables.
+> **Fase actual:** Fase 1 — Modelo de datos y base de datos
+> **Próxima tarea:** F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones
+> **Estado:** Fase 0 cerrada. Build, typecheck y lint en verde, CI en verde y `npm audit` sin vulnerabilidades. Siguiente: modelo de datos.
 > **Nota:** este es el ÚNICO documento de inicio. `docs/PROYECTO_RUTA.md` (histórico 2026-10-19) y `docs/avance diario.md` fueron unificados aquí el 2026-11-04 y eliminados para evitar confusión.
 
 ---
@@ -18,26 +18,26 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 | Campo | Valor |
 |---|---|
 | Fecha de la última sesión | 2026-12-01 |
-| Fase actual | Fase 0 — Orden y línea base |
-| Última tarea completada | F0-T10 — Convenciones de nombres, rutas y commits |
+| Fase actual | Fase 1 — Modelo de datos y base de datos |
+| Última tarea completada | F0-T11 — Actualización de Next.js y dependencias |
 | Tarea en curso | Ninguna |
-| Próxima tarea | F0-T11 — Evaluar y aplicar actualización de dependencias vulnerables |
+| Próxima tarea | F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones |
 | Build (`npm run build`) | ✅ Pasa |
 | Typecheck (`npx tsc --noEmit`) | ✅ Sin errores |
 | Lint (`npm run lint`) | ✅ Sin errores ni advertencias |
-| Dependencias (`npm audit --omit=dev`) | ⚠️ 6 vulnerabilidades: 1 crítica, 4 altas, 1 moderada |
+| Dependencias (`npm audit --omit=dev`) | ✅ 0 vulnerabilidades |
 | Base de datos | ❌ No existe |
 | Autenticación real | ❌ No existe |
 | Tests | ❌ No existen |
-| CI | ✅ En verde | Primer run de `.github/workflows/ci.yml` exitoso en GitHub (2026-12-01) |
+| CI | ✅ En verde | GitHub Actions ejecuta lint, typecheck y build |
 | Decisiones base | ✅ D-001, D-004, D-005 y D-006 resueltas |
 | ADRs iniciales | ✅ 001 (stack), 002 (auth propuesto), 003 (empresa_id), 004 (documentos propuesto) en `docs/adr/` |
 | Documento de reglas | ✅ `docs/08_Reglas_Negocio_Unificadas.md` |
 | Project charter | ✅ `docs/09_Project_Charter.md` |
 
-**Regla:** no se avanza a la Fase 1 mientras el build, el typecheck y el lint no estén en verde.
+**Regla:** no se avanza de fase mientras el build, el typecheck y el lint no estén en verde.
 
-**Nota de seguridad:** `npm audit` recomienda actualizar Next.js a `16.4.6`. No se actualizó automáticamente para no introducir cambios sin evaluación. Queda registrado como F0-T11.
+**Nota de seguridad:** Next.js actualizado a `16.4.6` (F0-T11) y dependencias transitivas corregidas. `npm audit` queda en 0 vulnerabilidades.
 
 ---
 
@@ -165,8 +165,8 @@ Si el tiempo no alcanza:
 | `npm run build` | ✅ Pasa | Compila y genera las rutas `/`, `/login` y `/dashboard` |
 | `npx tsc --noEmit` | ✅ Sin errores | Layout corregido y evento del login tipado |
 | `npm run lint` | ✅ Sin errores ni advertencias | Código muerto eliminado |
-| `npm audit --omit=dev` | ⚠️ 6 vulnerabilidades | 1 crítica; `npm audit` sugiere Next.js `16.4.6` |
-| CI | ✅ En verde | `.github/workflows/ci.yml`: `npm ci`, lint, typecheck y build (run 46768625200) |
+| `npm audit --omit=dev` | ✅ 0 vulnerabilidades | Next.js `16.4.6` y dependencias transitivas actualizadas |
+| CI | ✅ En verde | `.github/workflows/ci.yml`: `npm ci`, lint, typecheck y build |
 | Tests | ❌ No existen | No hay framework ni scripts |
 | Base de datos | ❌ No existe | Sin `prisma/`, sin migraciones |
 | Autenticación | ❌ No existe | Login solo hace `preventDefault` |
@@ -188,7 +188,6 @@ Si el tiempo no alcanza:
 - Modelo de datos solo conceptual.
 - Historial de Git con mensajes poco descriptivos.
 - Sin `.env.example`, sin `.nvmrc`, sin Prettier.
-- Dependencias vulnerables según `npm audit`; evaluar actualización de Next.js (`16.4.6` disponible).
 - Sin tests.
 
 ---
@@ -244,7 +243,7 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 - [x] **F0-T8** — Crear ADRs iniciales: stack, autenticación, multi-tenancy y almacenamiento.
 - [x] **F0-T9** — Crear CI mínima: instalar, lint, typecheck y build (`.github/workflows/ci.yml`, Node 22).
 - [x] **F0-T10** — Revisar convenciones: ruta `/dashboard` en minúscula, `LoginPage`, identificador `contrasena` y README actualizado.
-- [ ] **F0-T11** — Evaluar y aplicar actualización de Next.js y dependencias vulnerables (`npm audit`), verificando build y pruebas después.
+- [x] **F0-T11** — Actualizar Next.js `16.2.4 → 16.4.6`, `eslint-config-next` y transitivas; `npm audit` en 0.
 
 **Entregable:** proyecto que compila y documentación mínima de decisiones.
 
@@ -589,16 +588,16 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 
 ## 7. Próximas 10 tareas en orden
 
-1. **F0-T11** — Evaluar actualización de Next.js y dependencias vulnerables.
-2. **F1-T1** — Definir el modelo lógico.
-3. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
-4. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
-5. **F1-T4** — Escribir `schema.prisma`.
-6. **F1-T5** — Crear la primera migración.
-7. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
-8. **F1-T7** — Crear ERD y diccionario de datos.
-9. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
-10. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
+1. **F1-T1** — Definir el modelo lógico.
+2. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
+3. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
+4. **F1-T4** — Escribir `schema.prisma`.
+5. **F1-T5** — Crear la primera migración.
+6. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
+7. **F1-T7** — Crear ERD y diccionario de datos.
+8. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
+9. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
+10. **F2-T1** — Cerrar D-002 con un ADR (autenticación).
 
 ---
 
@@ -803,6 +802,15 @@ npx prisma db seed
 - Verificación: build ✅, lint ✅, typecheck ✅. Build genera `/`, `/login` y `/dashboard`.
 - Próxima tarea: **F0-T11 — Evaluar y aplicar actualización de dependencias vulnerables**.
 
+### 2026-12-01 — Fase 0 cerrada: dependencias al día (F0-T11)
+
+- Se actualizó Next.js `16.2.4 → 16.4.6` y `eslint-config-next` a la misma versión.
+- `npm audit fix` corrigió las transitivas restantes (`nanoid`, `source-map-js`, `baseline-browser-mapping`).
+- Resultado: `npm audit --omit=dev` y `npm audit` completo en **0 vulnerabilidades** (antes: 1 crítica, 4 altas, 1 moderada).
+- Verificación tras limpiar `.next`: build ✅, lint ✅, typecheck ✅. Rutas `/`, `/login`, `/dashboard`.
+- Con esto se cumplen todos los criterios de salida de la Fase 0. La próxima sesión empieza la Fase 1.
+- Próxima tarea: **F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones**.
+
 ### Día 1 — Arquitectura y React (unificado desde `avance diario.md`)
 
 **Aprendí:**
@@ -842,3 +850,4 @@ Comprendí que una aplicación web no es solamente HTML. Cada tecnología tiene 
 | 1.6 | 2026-12-01 | F0-T9 completada: CI mínima en `.github/workflows/ci.yml`; reanudación verificada; §7 avanza a F0-T10 |
 | 1.7 | 2026-12-01 | Push a `main` y primer run de CI en verde en GitHub (run 46768625200) |
 | 1.8 | 2026-12-01 | F0-T10 completada: `/dashboard` en minúscula, `LoginPage`, `contrasena`; README y §7 actualizados |
+| 1.9 | 2026-12-01 | F0-T11 completada: Next.js 16.4.6 y `npm audit` en 0; Fase 0 cerrada, §7 avanza a F1-T1 |

@@ -4,7 +4,7 @@
 
 Plataforma para centralizar el registro y la consulta de eventos delictuales en empresas de retail, con foco en la identificación de reincidencia, el seguimiento de medidas cautelares y la trazabilidad de la información.
 
-> Proyecto académico y base de un posible piloto en retail. Actualmente se encuentra en la **Fase 0 — Orden y línea base** del plan de trabajo.
+> Proyecto académico y base de un posible piloto en retail. Actualmente se encuentra en la **Fase 1 — Modelo de datos y base de datos** del plan de trabajo.
 
 ---
 
@@ -21,7 +21,7 @@ Plataforma para centralizar el registro y la consulta de eventos delictuales en 
 | RBAC y permisos | ❌ Pendiente |
 | Tests | ❌ Pendientes |
 | CI | ✅ GitHub Actions (lint, tipos y build) |
-| Dependencias | ⚠️ Revisar `npm audit` (1 crítica en Next.js) |
+| Dependencias | ✅ Sin vulnerabilidades (`npm audit`) |
 
 El login actual **no autentica**: solo captura los campos y evita el envío del formulario. La base de datos, la sesión y los permisos se implementarán en las siguientes fases.
 
@@ -109,10 +109,9 @@ El MVP debe responder esa pregunta en segundos, con permisos por rol y trazabili
 
 ## Próximos pasos
 
-1. Revisar y actualizar las dependencias vulnerables (`npm audit`).
-2. Definir el modelo de datos y la base PostgreSQL.
-3. Implementar autenticación y RBAC.
-4. Construir la primera rebanada vertical: búsqueda y ficha de sujeto.
-5. Agregar tests y desplegar.
+1. Definir el modelo de datos y la base PostgreSQL.
+2. Implementar autenticación y RBAC.
+3. Construir la primera rebanada vertical: búsqueda y ficha de sujeto.
+4. Agregar tests y desplegar.
 
 El detalle y el orden exacto están en `docs/PLAN_DE_TRABAJO.md`.
