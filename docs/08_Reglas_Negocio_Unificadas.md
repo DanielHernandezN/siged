@@ -4,9 +4,10 @@
 > Reemplaza las contradicciones entre `03_Reglas_Negocio.md` y `05_Roles_Permisos.md`.
 > Si un documento anterior dice algo distinto, prevalece este archivo.
 >
-> **Última actualización:** 2026-10-30
+> **Última actualización:** 2026-12-21
 > **Alcance:** MVP de SIGED
 > **Decisiones base:** D-001, D-004, D-005 y D-006
+> **Actualización 2026-12-21:** D-005, D-006, RN-008, RN-009, RN-011 y RN-017 ajustadas tras el diseño del flujo policial real. Modelo lógico vigente en [`10_Modelo_Logico.md`](./10_Modelo_Logico.md).
 
 ---
 
@@ -37,40 +38,40 @@ Se usarán permisos atómicos, no roles hardcodeados en el código.
 
 ### D-005 — Reincidencia
 
-Un sujeto es **reincidente** cuando tiene **3 o más casos válidos** registrados dentro de la misma empresa.
+Un sujeto es **reincidente** cuando acumula **3 o más detenciones registradas** dentro de la misma empresa, **sin límite de tiempo**.
 
-Para el MVP se consideran casos válidos:
+- Una detención registrada es un `CasoSujeto` con `detenido = true`.
+- No se exige que el caso esté `CONFIRMADO` ni `CERRADO`.
+- El resultado fiscal (control de detención o libertad) no altera el conteo.
+- `DESCARTADO`, `ANULADO` y cualquier otro estado no excluyen la detención ya registrada.
+- La reincidencia se calcula dinámicamente. No se almacena como campo persistente.
+- `Casos válidos` (`CONFIRMADO` o `CERRADO`) se mantiene solo como **indicador informativo** en la ficha.
 
-- `CONFIRMADO`
-- `CERRADO`
+**Actualización 2026-12-21:** reemplaza la versión anterior (3+ casos `CONFIRMADO`/`CERRADO`), que no contaba los procedimientos terminados en libertad. Ver [`10_Modelo_Logico.md`](./10_Modelo_Logico.md) §9.1.
 
-No se consideran:
+### D-006 — Destinatario y protegido de una medida
 
-- `DESCARTADO`
-- `ANULADO`
+Una medida tiene dos roles distintos:
 
-La reincidencia se calcula dinámicamente. No se almacena como campo persistente.
+1. **Destinatario:** siempre un **sujeto** (el imputado). Es a quien se le impone la restricción.
+2. **Protegido:** lo que la medida resguarda:
+   - `PERSONA`: un guardia o víctima (`protegido_usuario_id`).
+   - `SUCURSAL`: un local concreto (`protegido_sucursal_id`).
+   - `EMPRESA`: la cadena completa de sucursales (sin FK; es la propia empresa).
 
-**Supuesto del MVP:** si más adelante se decide contar también casos en investigación, se cambia la regla y sus pruebas, no el cálculo disperso en la interfaz.
+Cada medida tiene **exactamente un protegido**.
 
-### D-006 — Destinatario de una medida cautelar
+**Categoría:**
 
-Una medida cautelar puede tener dos destinatarios posibles:
+- `PROTECCION`: normalmente protege a una persona (guardia, víctima).
+- `CAUTELAR`: normalmente protege un espacio físico (sucursal o cadena).
+- La categoría **no** restringe el tipo de protegido: una cautelar también puede proteger a una persona (por ejemplo, prohibición de aproximarse al guardia que retuvo).
 
-1. **Persona natural:** una persona registrada como sujeto.
-2. **Espacio físico:** una sucursal.
+**Datos de la causa:** la medida se registra con `numero_oficio` (obligatorio), `fecha_oficio` (opcional) y al menos uno de `ruc` o `rit`, que identifican la causa en Fiscalía y/o Juzgado de Garantía.
 
-En el MVP cada medida tiene **exactamente un destinatario**:
+**Vigencia:** se calcula con estado y fechas (RN-010). No se guarda como campo.
 
-- `tipo_alcance = PERSONA` → requiere `sujeto_id`, sin `sucursal_id`.
-- `tipo_alcance = SUCURSAL` → requiere `sucursal_id`, sin `sujeto_id`.
-
-**Alcance operativo:**
-
-- Una medida sobre una persona aplica en todas las sucursales de la empresa.
-- Una medida sobre una sucursal aplica solo a esa sucursal.
-
-**Futuro:** una medida con alcance de empresa completa se podrá agregar después. No forma parte del MVP.
+**Actualización 2026-12-21:** reemplaza la versión anterior (`tipo_alcance = PERSONA | SUCURSAL` como destinatario). Ver [`10_Modelo_Logico.md`](./10_Modelo_Logico.md) §4.5.
 
 ---
 
@@ -85,8 +86,9 @@ En el MVP cada medida tiene **exactamente un destinatario**:
 | **Participante** | Sujeto vinculado a un caso con un rol: autor, cómplice, víctima, trabajador afectado o testigo. |
 | **Medida cautelar** | Restricción o protección judicial asociada a una persona o a una sucursal. |
 | **Alerta operativa** | Aviso derivado de una medida vigente o de una condición relevante. |
-| **Reincidencia** | Condición calculada de un sujeto con 3 o más casos válidos. |
-| **Caso válido** | Caso en estado `CONFIRMADO` o `CERRADO`. |
+| **Reincidencia** | Condición calculada de un sujeto con 3 o más detenciones registradas, sin límite de tiempo. |
+| **Detención registrada** | `CasoSujeto` con `detenido = true`; es la que cuenta para la reincidencia. |
+| **Caso válido** | Caso en estado `CONFIRMADO` o `CERRADO`; indicador informativo, no define la reincidencia. |
 | **Auditoría** | Registro histórico e inmutable de acciones y accesos relevantes. |
 | **Soft delete** | Marcar un registro como eliminado sin borrarlo físicamente. |
 
@@ -108,7 +110,7 @@ En el MVP cada medida tiene **exactamente un destinatario**:
 |---|---:|---:|---:|---:|---:|
 | Consultar sujetos | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Ver ficha resumen | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Ver RUC/RIT y detalle judicial | ❌ | ❌ | ✅ | ✅ | ✅ |
+| Ver RUC/RIT y detalle judicial | ❌ | ✅ (solo supervisor de tienda) | ✅ | ✅ | ✅ |
 | Crear sujetos | ❌ | ✅ | ✅ | ✅ | ✅ |
 | Modificar sujetos | ❌ | ❌ | ✅ | ✅ | ✅ |
 | Fusionar sujetos | ❌ | ❌ | ✅ | ✅ | ✅ |
@@ -130,6 +132,8 @@ En el MVP cada medida tiene **exactamente un destinatario**:
 | Configurar empresa | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Eliminar lógicamente casos o sujetos | ❌ | ❌ | ✅ | ✅ | ✅ |
 
+> **Nota 2026-12-21:** el **Supervisor de tienda** ve `numero_oficio`, `fecha_oficio`, `ruc`, `rit` y descripción judicial. El **Supervisor externo de empresa de seguridad** es un rol distinto, **no** tiene acceso a esos datos y queda **fuera del MVP**, igual que los guardias de empresas externas (ver §3.4, §6 y RN-017).
+
 ### 3.3 Alcance de las acciones
 
 | Rol | Lectura | Creación y modificación | Usuarios |
@@ -146,10 +150,10 @@ En el MVP cada medida tiene **exactamente un destinatario**:
 
 ### 3.4 Restricciones de campos
 
-- El Guardia puede ver que existe una medida cautelar vigente, pero **no** puede ver RUC, RIT ni el detalle judicial completo.
-- El Supervisor puede ver la existencia de la medida y descargar documentos autorizados, pero **no** el detalle judicial completo.
-- Solo Encargado, Subgerente y Gerente pueden ver RUC/RIT y el detalle judicial.
-- La restricción se aplica en el servidor. No basta con ocultar campos en la interfaz.
+- La **causa** de una medida (`numero_oficio`, `fecha_oficio`, `ruc`, `rit` y descripción judicial) solo es visible para **Supervisor de tienda, Encargado, Subgerente y Gerente**.
+- El **Guardia** ve que la medida existe, su categoría, tipo operativo, protegido y vigencia, pero **no** los datos de la causa. El Supervisor externo, si se incorpora, tendrá el mismo límite.
+- El **Supervisor externo de empresa de seguridad** no tiene acceso a datos personales de una causa penal y queda fuera del MVP, igual que los guardias externos (§6).
+- La restricción se aplica en el servidor: los campos ocultos no se envían al cliente.
 - Toda consulta o descarga de información sensible debe quedar auditada.
 
 ---
@@ -236,25 +240,32 @@ No se permite modificar un caso `ANULADO`.
 
 ### RN-008 — Cálculo de reincidencia
 
-Un sujeto es reincidente si tiene 3 o más casos válidos en la misma empresa.
+Un sujeto es reincidente si tiene **3 o más detenciones registradas** en la misma empresa, **sin límite de tiempo**.
 
-- Casos válidos: `CONFIRMADO` y `CERRADO`.
+- Detención registrada = `CasoSujeto` con `detenido = true`.
+- No se exige estado `CONFIRMADO` ni `CERRADO`; el resultado fiscal no altera el conteo.
 - Se calcula en el momento de la consulta.
 - No se guarda como dato persistente.
 - Se muestra en la ficha resumen.
+- `Casos válidos` (`CONFIRMADO`/`CERRADO`) es un indicador informativo adicional.
 
-**Verificación:** un sujeto con 2 casos válidos no es reincidente; con 3, sí.
+**Verificación:** un sujeto con 2 detenciones no es reincidente; con 3, sí, aunque todas hayan terminado en libertad.
 
-### RN-009 — Destinatario de la medida cautelar
+### RN-009 — Destinatario y protegido de la medida
 
-Una medida cautelar tiene exactamente un destinatario en el MVP:
+Una medida se impone siempre a un **sujeto** (destinatario) y protege **exactamente un** objetivo:
 
-- Una persona natural (`tipo_alcance = PERSONA`).
-- Una sucursal (`tipo_alcance = SUCURSAL`).
+- `PERSONA`: un guardia o víctima (`protegido_usuario_id`).
+- `SUCURSAL`: un local (`protegido_sucursal_id`).
+- `EMPRESA`: la cadena completa (sin FK).
 
-No puede tener ambos ni ninguno.
+No puede tener más de un protegido ni ninguno.
 
-**Verificación:** intentar crear una medida sin destinatario o con dos destinatarios y comprobar que se rechaza.
+La categoría (`PROTECCION` | `CAUTELAR`) distingue la naturaleza de la medida, pero **no** restringe el tipo de protegido.
+
+La medida se registra con `numero_oficio` (obligatorio) y al menos uno de `ruc` o `rit`.
+
+**Verificación:** intentar crear una medida sin protegido o con dos protegidos y comprobar que se rechaza; crear una `CAUTELAR` con protegido `PERSONA` (prohibición de aproximarse al guardia) debe ser válido.
 
 ### RN-010 — Vigencia híbrida de la medida
 
@@ -269,13 +280,14 @@ La vigencia se calcula combinando estado y fechas:
 
 ### RN-011 — Alerta operativa
 
-Una medida vigente genera una alerta operativa.
+Una medida vigente genera una alerta operativa según su protegido:
 
-- Medida sobre persona: alerta al consultar a la persona, en cualquier sucursal de la empresa.
-- Medida sobre sucursal: alerta en el contexto operativo de esa sucursal.
+- Protegido `PERSONA`: alerta al consultar al sujeto desde la cuenta de esa persona (por ejemplo, el guardia protegido).
+- Protegido `SUCURSAL`: alerta en el contexto operativo de esa sucursal.
+- Protegido `EMPRESA`: alerta en cualquier sucursal de la empresa.
 - La alerta indica que existe una medida, pero respeta las restricciones de campos por rol.
 
-**Verificación:** consultar una persona con medida vigente y comprobar la alerta; hacerlo con un guardia y comprobar que no ve datos judiciales.
+**Verificación:** consultar una persona con medida vigente y comprobar la alerta; hacerlo con un guardia y comprobar que no ve datos de la causa.
 
 ### RN-012 — Modificación de casos
 
@@ -341,13 +353,14 @@ Los documentos asociados a casos o medidas son privados.
 
 ### RN-017 — Información judicial protegida
 
-RUC, RIT y detalles judiciales completos solo son visibles para Encargado, Subgerente y Gerente.
+La causa de una medida (`numero_oficio`, `fecha_oficio`, `ruc`, `rit` y descripción judicial) solo es visible para **Supervisor de tienda, Encargado, Subgerente y Gerente**.
 
-- Guardia y Supervisor reciben alertas operativas sin esos datos.
+- Guardia y Supervisor externo de empresa de seguridad reciben la alerta operativa sin esos datos: solo categoría, tipo, protegido y vigencia.
 - La restricción se aplica en el servidor.
 - No se envían campos sensibles al cliente si el rol no puede verlos.
+- Los campos de la causa se guardan en `MedidaCautelar`; la descarga del oficio (F6) también se restringe y se audita.
 
-**Verificación:** inspeccionar la respuesta del servidor para un guardia y comprobar que no incluye campos judiciales.
+**Verificación:** inspeccionar la respuesta del servidor para un guardia y comprobar que no incluye campos de la causa.
 
 ### RN-018 — RBAC administrable
 
@@ -366,6 +379,8 @@ SIGED solo almacena los datos necesarios para la operación de seguridad.
 
 - No se almacenan fotografías como atributo permanente del sujeto en el MVP.
 - Las fotografías, si existen, se asocian a un caso y requieren validación legal.
+- No se almacena el parte policial; solo se registran, como datos opcionales, el nombre del funcionario y la unidad policial que detuvo.
+- Las especies se registran como monto total más número y año de boleta; el desglose se consulta en la base de emisión de boletas.
 - Se define un plazo de conservación y una política de eliminación.
 - No se usan datos reales en desarrollo ni en pruebas.
 
@@ -392,36 +407,43 @@ Estas definiciones se usarán en la Fase 1.
 
 - `Empresa`
 - `Sucursal`
-- `Usuario`
+- `Usuario` (con `sucursal_id` nullable; `UsuarioSucursal` queda diferido)
 - `Rol`
 - `Permiso`
 - `RolPermiso`
-- `UsuarioSucursal` (para futura asignación múltiple y guardias externos)
 - `Sujeto`
 - `DocumentoIdentidad`
 - `Caso`
 - `CasoSujeto`
 - `Delito`
 - `CasoDelito`
-- `Documento`
+- `HitoProcesal`
 - `MedidaCautelar`
-- `SeguimientoCaso`
+- `Documento` (F6)
+- `SeguimientoCaso` (F6)
 - `Auditoria`
+
+No existe tabla `Especie`: el monto y la boleta van en `Caso`.
 
 ### 5.2 Restricciones clave
 
 - `Sujeto.empresa_id` obligatorio.
-- `Caso.empresa_id` y `Caso.sucursal_id` obligatorios.
-- `CasoSujeto` con `rol_participante`.
-- `MedidaCautelar.tipo_alcance` con `PERSONA` o `SUCURSAL`.
-- `MedidaCautelar` con exactamente un destinatario:
-  - `PERSONA`: `sujeto_id` obligatorio, `sucursal_id` nulo.
-  - `SUCURSAL`: `sucursal_id` obligatorio, `sujeto_id` nulo.
-- `DocumentoIdentidad` con un solo principal por sujeto.
+- `Caso.empresa_id` y `Caso.sucursal_id` obligatorios; `Caso` no tiene `sujeto_id`.
+- `CasoSujeto` con `rol_participante`, `detenido`, `fecha_hora_detencion` y `resultado_fiscal`.
+- `MedidaCautelar` con destinatario `sujeto_id` obligatorio y exactamente un protegido:
+  - `PERSONA`: `protegido_usuario_id` obligatorio, `protegido_sucursal_id` nulo.
+  - `SUCURSAL`: `protegido_sucursal_id` obligatorio, `protegido_usuario_id` nulo.
+  - `EMPRESA`: ambos nulos.
+- `MedidaCautelar` con `numero_oficio` obligatorio y al menos uno de `ruc` o `rit`.
+- `MedidaCautelar` sin columna `vigente`.
+- `DocumentoIdentidad` con un solo principal vigente por sujeto.
+- `HitoProcesal` y `Auditoria` sin `UPDATE` ni `DELETE` desde la aplicación.
 - `RolPermiso` como tabla intermedia.
-- `Auditoria` sin `UPDATE` ni `DELETE` desde la aplicación.
 - `deleted_at` en entidades transaccionales.
+- FKs compuestas `(empresa_id, id)` para reforzar el aislamiento por empresa.
 - Índices por empresa, sucursal, documento, fecha y estado.
+
+El detalle completo está en [`10_Modelo_Logico.md`](./10_Modelo_Logico.md).
 
 ### 5.3 Campos de auditoría
 
@@ -441,11 +463,13 @@ Toda entidad principal debe incluir:
 ### Supuestos del MVP
 
 - Una sola empresa, con varias sucursales.
-- Reincidencia: 3 o más casos `CONFIRMADO` o `CERRADO`.
-- Medida cautelar: persona o sucursal, no ambas.
-- No se implementan medidas de alcance empresa completa.
-- No se implementan guardias de empresas externas.
+- Reincidencia: 3 o más detenciones registradas, sin límite de tiempo.
+- Medida: destinatario siempre el sujeto; protegido persona, sucursal o cadena; exactamente uno.
+- La categoría de la medida no restringe el tipo de protegido.
+- No se implementan guardias ni supervisores de empresas externas; quedan fuera del MVP (si se incorporan, el supervisor externo será un rol separado sin acceso a datos de la causa).
+- No se implementa el parte policial; sí el funcionario y la unidad policial que detuvo, como datos opcionales.
 - No se implementan fotografías como atributo permanente.
+- La carga de documentos entra en Fase 6 según D-008.
 - Los datos de desarrollo y demo son sintéticos.
 
 ### Pendientes
@@ -480,3 +504,4 @@ Toda entidad principal debe incluir:
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 2026-10-30 | Unificación de reglas y decisiones D-001, D-004, D-005 y D-006 |
+| 1.1 | 2026-12-21 | D-005 (detenciones registradas), D-006 (destinatario sujeto / protegido persona-sucursal-empresa), RN-008, RN-009, RN-011 y RN-017 actualizados; matriz de visibilidad del Supervisor; supervisor externo y guardias externos fuera del MVP; entidades y restricciones sincronizadas con `10_Modelo_Logico.md` |

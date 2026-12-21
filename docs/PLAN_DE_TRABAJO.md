@@ -5,8 +5,8 @@
 >
 > **Última actualización:** 2026-12-21
 > **Fase actual:** Fase 1 — Modelo de datos y base de datos
-> **Próxima tarea:** F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones
-> **Estado:** Fase 0 cerrada. Build, typecheck y lint en verde, CI en verde y `npm audit` sin vulnerabilidades. Siguiente: modelo de datos.
+> **Próxima tarea:** F1-T2 — Decidir IDs, timestamps, soft delete y auditoría
+> **Estado:** Fase 0 cerrada. Fase 1 en curso: F1-T1 completada con el modelo lógico en `docs/10_Modelo_Logico.md` y las reglas 08 sincronizadas. Build, typecheck, lint, CI y `npm audit` en verde.
 > **Nota:** este es el ÚNICO documento de inicio. `docs/PROYECTO_RUTA.md` (histórico 2026-10-19) y `docs/avance diario.md` fueron unificados aquí el 2026-11-04 y eliminados para evitar confusión.
 
 ---
@@ -17,11 +17,11 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 
 | Campo | Valor |
 |---|---|
-| Fecha de la última sesión | 2026-12-01 |
+| Fecha de la última sesión | 2026-12-21 |
 | Fase actual | Fase 1 — Modelo de datos y base de datos |
-| Última tarea completada | F0-T11 — Actualización de Next.js y dependencias |
+| Última tarea completada | F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones |
 | Tarea en curso | Ninguna |
-| Próxima tarea | F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones |
+| Próxima tarea | F1-T2 — Decidir IDs, timestamps, soft delete y auditoría |
 | Build (`npm run build`) | ✅ Pasa |
 | Typecheck (`npx tsc --noEmit`) | ✅ Sin errores |
 | Lint (`npm run lint`) | ✅ Sin errores ni advertencias |
@@ -30,7 +30,8 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 | Autenticación real | ❌ No existe |
 | Tests | ❌ No existen |
 | CI | ✅ En verde | GitHub Actions ejecuta lint, typecheck y build |
-| Decisiones base | ✅ D-001, D-004, D-005 y D-006 resueltas |
+| Modelo lógico | ✅ Definido | `docs/10_Modelo_Logico.md` (F1-T1): entidades, relaciones, cardinalidades, enums, restricciones, índices y cálculos derivados |
+| Decisiones base | ✅ D-001, D-004, D-005 y D-006 resueltas | D-005 y D-006 actualizadas el 2026-12-21 (detenciones registradas; destinatario/protegido) |
 | ADRs iniciales | ✅ 001 (stack), 002 (auth propuesto), 003 (empresa_id), 004 (documentos propuesto) en `docs/adr/` |
 | Documento de reglas | ✅ `docs/08_Reglas_Negocio_Unificadas.md` |
 | Project charter | ✅ `docs/09_Project_Charter.md` |
@@ -167,6 +168,7 @@ Si el tiempo no alcanza:
 | `npm run lint` | ✅ Sin errores ni advertencias | Código muerto eliminado |
 | `npm audit --omit=dev` | ✅ 0 vulnerabilidades | Next.js `16.4.6` y dependencias transitivas actualizadas |
 | CI | ✅ En verde | `.github/workflows/ci.yml`: `npm ci`, lint, typecheck y build |
+| Modelo lógico | ✅ Definido | `docs/10_Modelo_Logico.md` (F1-T1) |
 | Tests | ❌ No existen | No hay framework ni scripts |
 | Base de datos | ❌ No existe | Sin `prisma/`, sin migraciones |
 | Autenticación | ❌ No existe | Login solo hace `preventDefault` |
@@ -201,9 +203,9 @@ Estas decisiones bloquean fases. Las resueltas están documentadas en `docs/08_R
 | D-001 | ¿Una empresa o SaaS multiempresa? | ✅ Resuelta | Una empresa con sucursales; `empresa_id` desde el inicio para futura multiempresa | Fase 1 |
 | D-002 | ¿Autenticación con librería o propia? | ⬜ Pendiente | Evaluar Auth.js; si se hace propia, usar cookies seguras y Argon2id | Fase 2 |
 | D-003 | ¿Dónde se guardan los documentos? | ⬜ Pendiente | Object storage si se despliega en Vercel; local solo en Docker/VPS | Fase 6 |
-| D-004 | Matriz de roles definitiva | ✅ Resuelta | Permisos atómicos + alcance por sucursal/empresa; ver documento 08 | Fase 2 |
-| D-005 | Definición de reincidencia | ✅ Resuelta | 3+ casos `CONFIRMADO` o `CERRADO`, por empresa, calculado dinámicamente | Fase 3 |
-| D-006 | Destinatario de medidas cautelares | ✅ Resuelta | Una persona natural o una sucursal; exactamente un destinatario por medida | Fase 1 y 5 |
+| D-004 | Matriz de roles definitiva | ✅ Resuelta | Permisos atómicos + alcance por sucursal/empresa; Supervisor de tienda ve datos de la causa, Guardia no; supervisor externo y guardias externos fuera del MVP; ver documento 08 | Fase 2 |
+| D-005 | Definición de reincidencia | ✅ Resuelta (actualizada 2026-12-21) | 3+ detenciones registradas por empresa, sin límite de tiempo; `casos válidos` solo informativo, calculado dinámicamente | Fase 3 |
+| D-006 | Destinatario y protegido de medidas | ✅ Resuelta (actualizada 2026-12-21) | Destinatario = siempre el sujeto; protegido = persona, sucursal o cadena, exactamente uno; categoría `PROTECCION` / `CAUTELAR`; oficio + RUC o RIT | Fase 1 y 5 |
 | D-007 | ¿Dónde se despliega? | ⬜ Pendiente | Demo en Vercel + PostgreSQL administrado; piloto privado según TI del retail | Fase 8 |
 | D-008 | ¿Documentos en el MVP? | ⬜ Pendiente | Metadata y carga opcional; si el tiempo aprieta, se posterga | Fase 6 |
 | D-009 | Uso de datos reales | ⬜ Pendiente | Sintéticos primero; reales solo con acuerdo y revisión legal | Fase 9 |
@@ -275,7 +277,7 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 
 **Tareas:**
 
-- [ ] **F1-T1** — Definir entidades, relaciones, cardinalidades y restricciones.
+- [x] **F1-T1** — Definir entidades, relaciones, cardinalidades y restricciones → `docs/10_Modelo_Logico.md` (reglas 08 y doc 04 sincronizados).
 - [ ] **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
 - [ ] **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
 - [ ] **F1-T4** — Escribir `schema.prisma`.
@@ -588,16 +590,16 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 
 ## 7. Próximas 10 tareas en orden
 
-1. **F1-T1** — Definir el modelo lógico.
-2. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
-3. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
-4. **F1-T4** — Escribir `schema.prisma`.
-5. **F1-T5** — Crear la primera migración.
-6. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
-7. **F1-T7** — Crear ERD y diccionario de datos.
-8. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
-9. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
-10. **F2-T1** — Cerrar D-002 con un ADR (autenticación).
+1. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
+2. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
+3. **F1-T4** — Escribir `schema.prisma`.
+4. **F1-T5** — Crear la primera migración.
+5. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
+6. **F1-T7** — Crear ERD y diccionario de datos.
+7. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
+8. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
+9. **F2-T1** — Cerrar D-002 con un ADR (autenticación).
+10. **F2-T2** — Modelar usuarios, roles, permisos y relación rol-permiso.
 
 ---
 
@@ -817,6 +819,25 @@ npx prisma db seed
 - Se actualizaron las dos referencias: `README.md` (§Documentación) y la bitácora del 2026-10-31.
 - No se tocó código de la aplicación, ni la fase actual, ni la próxima tarea (sigue **F1-T1**).
 
+### 2026-12-21 — Fase 1: modelo lógico de datos (F1-T1)
+
+- Sesión de diseño basada en el flujo policial real explicado por el autor (Carabineros): hurto → retención por el guardia → acta de detención por civiles → detención por Carabineros → instrucción del fiscal (control de detención o libertad) → formalización → medida cautelar o de protección → cierre y seguimiento del área jurídica.
+- Verificación previa: build ✅, lint ✅, typecheck ✅ (exit 0); sin cambios en código de aplicación.
+- Decisiones acordadas y reflejadas en `docs/10_Modelo_Logico.md`:
+  - SIGED es del retail; Carabineros, Fiscalía y Juzgado son datos del procedimiento, no usuarios.
+  - `Caso` sin `sujeto_id`; participantes N:M vía `CasoSujeto` con `rol_participante`, `detenido`, `fecha_hora_detencion` y `resultado_fiscal`.
+  - Reincidencia (D-005 actualizado): 3+ detenciones registradas, sin límite de tiempo; `casos válidos` solo informativo.
+  - Medida (D-006 actualizado): destinatario siempre el sujeto; protegido persona, sucursal o cadena, exactamente uno; categoría `PROTECCION` / `CAUTELAR`; `numero_oficio`, `fecha_oficio`, `ruc` y/o `rit`.
+  - Vigencia y reincidencia se calculan; no se almacenan.
+  - Especies: sin tabla; `monto_especies` + `boleta_numero` + `boleta_anio`; el desglose se consulta en la BD de boletas.
+  - Datos policiales: sin parte policial; `funcionario_detencion_nombre` y `unidad_policial` opcionales.
+  - Línea de tiempo: `HitoProcesal` append-only que mueve `Caso.estado` en la misma transacción.
+  - Visibilidad: Supervisor de tienda ve oficio/RUC/RIT; el Guardia no. El Supervisor externo de empresa de seguridad queda fuera del MVP, igual que los guardias externos.
+  - Aislamiento por empresa reforzado con FKs compuestas `(empresa_id, id)`.
+  - `Documento` y `SeguimientoCaso` diseñados pero diferidos a F6 (D-008).
+- Se sincronizaron `docs/08_Reglas_Negocio_Unificadas.md` (v1.1) y la nota de `docs/04_Modelo_Datos_Conceptual.md`.
+- Próxima tarea: **F1-T2 — Decidir IDs, timestamps, soft delete y auditoría**.
+
 ### Día 1 — Arquitectura y React (unificado desde `avance diario.md`)
 
 **Aprendí:**
@@ -858,3 +879,4 @@ Comprendí que una aplicación web no es solamente HTML. Cada tecnología tiene 
 | 1.8 | 2026-12-01 | F0-T10 completada: `/dashboard` en minúscula, `LoginPage`, `contrasena`; README y §7 actualizados |
 | 1.9 | 2026-12-01 | F0-T11 completada: Next.js 16.4.6 y `npm audit` en 0; Fase 0 cerrada, §7 avanza a F1-T1 |
 | 1.10 | 2026-12-21 | Renombrado `docs/01_Vision_Proyectyo.md` → `docs/01_Vision_Proyecto.md` y referencias actualizadas |
+| 1.11 | 2026-12-21 | F1-T1 completada: `docs/10_Modelo_Logico.md`; D-005 y D-006 actualizadas; doc 08 v1.1 y doc 04 sincronizados; §7 avanza a F1-T2 |

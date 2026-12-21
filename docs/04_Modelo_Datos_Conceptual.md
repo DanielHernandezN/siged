@@ -2,7 +2,8 @@
 
 > **Nota:** este documento es conceptual. Las reglas vigentes del MVP están en
 > [`08_Reglas_Negocio_Unificadas.md`](./08_Reglas_Negocio_Unificadas.md).
-> El modelo lógico se definirá en la Fase 1 del plan de trabajo.
+> El modelo lógico vigente está en [`10_Modelo_Logico.md`](./10_Modelo_Logico.md) (F1-T1, 2026-12-21);
+> donde este documento y el modelo lógico difieran, prevalece el modelo lógico.
 
 ## Estado
 
