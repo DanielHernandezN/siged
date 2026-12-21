@@ -86,7 +86,7 @@ El documento principal para retomar el trabajo es:
 
 Documentos de negocio y diseño:
 
-- [`docs/01_Vision_Proyectyo.md`](docs/01_Vision_Proyectyo.md)
+- [`docs/01_Vision_Proyecto.md`](docs/01_Vision_Proyecto.md)
 - [`docs/02_analisis_negocio.md`](docs/02_analisis_negocio.md)
 - [`docs/03_Reglas_Negocio.md`](docs/03_Reglas_Negocio.md)
 - [`docs/04_Modelo_Datos_Conceptual.md`](docs/04_Modelo_Datos_Conceptual.md)

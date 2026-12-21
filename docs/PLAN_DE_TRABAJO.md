@@ -3,7 +3,7 @@
 > **Este es el documento de continuidad del proyecto.**
 > Al iniciar cualquier sesión, se lee este archivo primero. No se empieza desde cero.
 >
-> **Última actualización:** 2026-12-01
+> **Última actualización:** 2026-12-21
 > **Fase actual:** Fase 1 — Modelo de datos y base de datos
 > **Próxima tarea:** F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones
 > **Estado:** Fase 0 cerrada. Build, typecheck y lint en verde, CI en verde y `npm audit` sin vulnerabilidades. Siguiente: modelo de datos.
@@ -766,7 +766,7 @@ npx prisma db seed
 
 - Se ejecutaron `npm run build`, `npm run lint` y `npx tsc --noEmit`: todo en verde, coincide con lo documentado.
 - Se creó `docs/09_Project_Charter.md` (una página): problema, usuarios, objetivo, alcance MVP, fuera de alcance, métricas, supuestos y criterio de recorte.
-- Contenido alineado con `01_Vision_Proyectyo.md` y `08_Reglas_Negocio_Unificadas.md` (D-001, D-004, D-005, D-006).
+- Contenido alineado con `01_Vision_Proyecto.md` y `08_Reglas_Negocio_Unificadas.md` (D-001, D-004, D-005, D-006).
 - No se tocó código de la aplicación.
 - Próxima tarea: **F0-T8 — Crear ADRs iniciales**.
 
@@ -811,6 +811,12 @@ npx prisma db seed
 - Con esto se cumplen todos los criterios de salida de la Fase 0. La próxima sesión empieza la Fase 1.
 - Próxima tarea: **F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones**.
 
+### 2026-12-21 — Corrección de nombre de archivo (documentación)
+
+- Se renombró `docs/01_Vision_Proyectyo.md` a `docs/01_Vision_Proyecto.md` (error de tipeo en el nombre).
+- Se actualizaron las dos referencias: `README.md` (§Documentación) y la bitácora del 2026-10-31.
+- No se tocó código de la aplicación, ni la fase actual, ni la próxima tarea (sigue **F1-T1**).
+
 ### Día 1 — Arquitectura y React (unificado desde `avance diario.md`)
 
 **Aprendí:**
@@ -851,3 +857,4 @@ Comprendí que una aplicación web no es solamente HTML. Cada tecnología tiene 
 | 1.7 | 2026-12-01 | Push a `main` y primer run de CI en verde en GitHub (run 46768625200) |
 | 1.8 | 2026-12-01 | F0-T10 completada: `/dashboard` en minúscula, `LoginPage`, `contrasena`; README y §7 actualizados |
 | 1.9 | 2026-12-01 | F0-T11 completada: Next.js 16.4.6 y `npm audit` en 0; Fase 0 cerrada, §7 avanza a F1-T1 |
+| 1.10 | 2026-12-21 | Renombrado `docs/01_Vision_Proyectyo.md` → `docs/01_Vision_Proyecto.md` y referencias actualizadas |
