@@ -10,6 +10,7 @@
 | [002](./002-autenticacion.md) | Autenticación: propia con Argon2id vs Auth.js | 🟡 Propuesto | D-002, cierra en F2-T1 |
 | [003](./003-multitenancy-empresa.md) | Una empresa con sucursales, `empresa_id` desde el inicio | ✅ Aceptado | D-001 |
 | [004](./004-almacenamiento-documentos.md) | Documentos: metadata en BD + storage privado | 🟡 Propuesto | D-003, D-008, cierra en F6-T1 |
+| [005](./005-identificadores-timestamps-soft-delete-auditoria.md) | Identificadores UUID v7, fechas UTC, borrado lógico y auditoría append-only | ✅ Aceptado | F1-T2 (RN-014, RN-015, RN-020) |
 
 ## Estados
 

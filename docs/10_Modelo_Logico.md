@@ -1,8 +1,8 @@
-# SIGED — Modelo Lógico de Datos v1.0
+# SIGED — Modelo Lógico de Datos v1.1
 
-> **Tarea:** F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones.
+> **Tarea:** F1-T1 — Entidades, relaciones, cardinalidades y restricciones. F1-T2 — IDs, timestamps, soft delete y auditoría cerrados en [`adr/005-identificadores-timestamps-soft-delete-auditoria.md`](./adr/005-identificadores-timestamps-soft-delete-auditoria.md).
 > **Fecha:** 2026-12-21
-> **Estado:** propuesto para revisión. El tipo de ID, los timestamps y el detalle de soft delete se cierran en F1-T2; el `schema.prisma` se escribe en F1-T4.
+> **Estado:** modelo lógico vigente. Las convenciones de implementación están en el ADR-005. El `schema.prisma` se escribe en F1-T4.
 > **Fuente de reglas:** [`08_Reglas_Negocio_Unificadas.md`](./08_Reglas_Negocio_Unificadas.md), actualizado con las decisiones de este documento.
 > **Base:** [`04_Modelo_Datos_Conceptual.md`](./04_Modelo_Datos_Conceptual.md) + conversación de diseño del 2026-12-21 sobre el flujo policial real.
 > **Alcance:** modelo lógico completo. Las entidades marcadas **F6** se diseñan aquí pero se implementan en la Fase 6 (D-008 pendiente).
@@ -37,22 +37,28 @@
 
 | Tipo lógico | Uso |
 |---|---|
-| `uuid` | Claves primarias y foráneas. El formato exacto se cierra en F1-T2. |
+| `uuid` | Claves primarias y foráneas de dominio: UUID v7 almacenado como `uuid` de PostgreSQL (ADR-005). |
+| `bigint` | Solo `Auditoria.id`: `bigint GENERATED ALWAYS AS IDENTITY` (ADR-005). |
 | `texto(n)` | Cadenas acotadas. |
 | `entero` | Montos en CLP, años, contadores. |
 | `booleano` | Banderas. |
-| `fecha` | Día calendario. |
-| `fecha_hora` | Fecha y hora con zona (eventos). |
+| `fecha` | Día calendario (`date`, sin hora). |
+| `fecha_hora` | Fecha y hora con zona (`timestamptz`, UTC). |
 | `enum(...)` | Conjunto cerrado de valores (§5). |
 | `json` | Detalle estructurado libre (solo auditoría). |
 
-### 2.2 Campos estándar (globales)
+### 2.2 Campos estándar y convenciones (ADR-005)
 
-- **Todas las entidades** llevan `id` (PK) y `created_at`, `updated_at` (fecha_hora).
-- **Entidades transaccionales** agregan `created_by`, `updated_by` (FK a `Usuario`, nullable cuando el sistema actúa).
-- **Entidades con eliminación lógica** agregan `deleted_at` (fecha_hora), `deleted_by` (FK a `Usuario`), `deleted_motivo` (texto).
+- **Todas las entidades** llevan `id` (PK) y `created_at`, `updated_at` (`timestamptz` en UTC; `updated_at` se mantiene con `@updatedAt`).
+- **Entidades transaccionales** agregan `created_by`, `updated_by` (FK a `Usuario`, `NULL` cuando actúa el sistema).
+- **Entidades con eliminación lógica** agregan `deleted_at` (`timestamptz`), `deleted_by` (FK a `Usuario`), `deleted_motivo` (texto). Aplican a `Usuario`, `Sujeto`, `DocumentoIdentidad`, `Caso`, `MedidaCautelar` y `Documento` (F6).
+- `fecha_*` = `date` sin hora; `fecha_hora_*` = `timestamptz` en UTC. La interfaz muestra en `America/Santiago`.
+- Base de datos en `snake_case`; Prisma en `camelCase` con `@map` / `@@map` (ej. `empresaId @map("empresa_id")`).
 - Los catálogos globales (`Rol`, `Permiso`, `Delito`) no llevan `empresa_id`.
 - Los campos estándar no se repiten en las tablas del §4.
+- Las unicidades que deben ignorar borrados se implementan como **índices únicos parciales** `WHERE deleted_at IS NULL` en SQL de la migración (Prisma no los expresa en el schema).
+- `Auditoria` y `HitoProcesal` son append-only: el rol `siged_app` solo puede `SELECT`/`INSERT` sobre ellas y un trigger `BEFORE UPDATE OR DELETE` lanza excepción. `siged_migrator` es el rol de migraciones (ADR-005).
+- `Usuario` usa `estado = INACTIVO` para la desactivación normal y soft delete solo para cuentas creadas por error.
 
 ### 2.3 Aislamiento por empresa (RN-001)
 
@@ -317,7 +323,7 @@ El **Supervisor externo de empresa de seguridad** queda **fuera del MVP**, igual
 #### `Auditoria` *(append-only)*
 | Campo | Tipo | Nulo | Regla |
 |---|---|---|---|
-| `id` | uuid | no | PK |
+| `id` | bigint identity | no | PK |
 | `empresa_id` | uuid | no | FK → `Empresa.id`, RESTRICT |
 | `usuario_id` | uuid | sí | FK → `Usuario.id`, RESTRICT; `NULL` = acción del sistema |
 | `accion` | texto(60) | no | ej. `sujeto.crear`, `caso.modificar`, `medida.ver_datos_judiciales`, `documento.descargar` |
@@ -451,8 +457,8 @@ No hay borrado físico en ninguna relación: todas las FK son `RESTRICT`. Las el
 | `CasoSujeto` | `UNIQUE (caso_id, sujeto_id, rol_participante)`; `detenido` exige fecha y resultado fiscal, y viceversa |
 | `CasoDelito` | `UNIQUE (caso_id, delito_id)` |
 | `MedidaCautelar` | exactamente un protegido según `protegido_tipo`; `ruc` o `rit`; `fecha_termino >= fecha_inicio`; FKs compuestas |
-| `Auditoria` | sin `UPDATE`/`DELETE` desde la aplicación (permisos + trigger) |
-| `HitoProcesal` | sin `UPDATE`/`DELETE` (permisos + trigger) |
+| `Auditoria` | sin `UPDATE`/`DELETE`: el rol `siged_app` solo tiene `SELECT`/`INSERT` y un trigger lanza excepción (ADR-005) |
+| `HitoProcesal` | sin `UPDATE`/`DELETE`: mismo tratamiento que `Auditoria` (`siged_app` + trigger) |
 | Todas | FKs `ON DELETE RESTRICT`; unicidades parciales con `WHERE deleted_at IS NULL` donde aplique |
 
 ### 7.2 Aplicadas por el dominio (servidor)
@@ -630,4 +636,5 @@ Un caso con dos detenidos suma **2 detenciones y 1 procedimiento**.
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 2026-12-21 | Modelo lógico inicial (F1-T1): entidades, relaciones, cardinalidades, restricciones, enums, índices y cálculos derivados |
+| 1.1 | 2026-12-21 | F1-T2 cerrada: UUID v7 + `Auditoria` bigint identity, timestamps UTC, soft delete con índices parciales, auditoría append-only con dos roles y trigger (`ADR-005`) |
 

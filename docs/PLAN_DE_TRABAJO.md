@@ -5,8 +5,8 @@
 >
 > **Última actualización:** 2026-12-21
 > **Fase actual:** Fase 1 — Modelo de datos y base de datos
-> **Próxima tarea:** F1-T2 — Decidir IDs, timestamps, soft delete y auditoría
-> **Estado:** Fase 0 cerrada. Fase 1 en curso: F1-T1 completada con el modelo lógico en `docs/10_Modelo_Logico.md` y las reglas 08 sincronizadas. Build, typecheck, lint, CI y `npm audit` en verde.
+> **Próxima tarea:** F1-T3 — Instalar Prisma y PostgreSQL; crear `.env.example`
+> **Estado:** Fase 0 cerrada. Fase 1 en curso: F1-T1 (modelo lógico) y F1-T2 (ADR-005: UUID v7, timestamps UTC, soft delete y auditoría append-only) completadas. Build, typecheck, lint, CI y `npm audit` en verde.
 > **Nota:** este es el ÚNICO documento de inicio. `docs/PROYECTO_RUTA.md` (histórico 2026-10-19) y `docs/avance diario.md` fueron unificados aquí el 2026-11-04 y eliminados para evitar confusión.
 
 ---
@@ -19,9 +19,9 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 |---|---|
 | Fecha de la última sesión | 2026-12-21 |
 | Fase actual | Fase 1 — Modelo de datos y base de datos |
-| Última tarea completada | F1-T1 — Definir entidades, relaciones, cardinalidades y restricciones |
+| Última tarea completada | F1-T2 — Decidir IDs, timestamps, soft delete y auditoría |
 | Tarea en curso | Ninguna |
-| Próxima tarea | F1-T2 — Decidir IDs, timestamps, soft delete y auditoría |
+| Próxima tarea | F1-T3 — Instalar Prisma y PostgreSQL; crear `.env.example` |
 | Build (`npm run build`) | ✅ Pasa |
 | Typecheck (`npx tsc --noEmit`) | ✅ Sin errores |
 | Lint (`npm run lint`) | ✅ Sin errores ni advertencias |
@@ -30,9 +30,10 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 | Autenticación real | ❌ No existe |
 | Tests | ❌ No existen |
 | CI | ✅ En verde | GitHub Actions ejecuta lint, typecheck y build |
-| Modelo lógico | ✅ Definido | `docs/10_Modelo_Logico.md` (F1-T1): entidades, relaciones, cardinalidades, enums, restricciones, índices y cálculos derivados |
+| Modelo lógico | ✅ Definido | `docs/10_Modelo_Logico.md` (F1-T1; v1.1 con convenciones de F1-T2) |
+| Convenciones de datos | ✅ ADR-005 | UUID v7 + `Auditoria` bigint identity, `timestamptz` UTC, soft delete con índices parciales, auditoría append-only con dos roles y trigger |
 | Decisiones base | ✅ D-001, D-004, D-005 y D-006 resueltas | D-005 y D-006 actualizadas el 2026-12-21 (detenciones registradas; destinatario/protegido) |
-| ADRs iniciales | ✅ 001 (stack), 002 (auth propuesto), 003 (empresa_id), 004 (documentos propuesto) en `docs/adr/` |
+| ADRs iniciales | ✅ 001 (stack), 002 (auth propuesto), 003 (empresa_id), 004 (documentos propuesto) y 005 (identificadores, timestamps, soft delete y auditoría) en `docs/adr/` |
 | Documento de reglas | ✅ `docs/08_Reglas_Negocio_Unificadas.md` |
 | Project charter | ✅ `docs/09_Project_Charter.md` |
 
@@ -169,6 +170,7 @@ Si el tiempo no alcanza:
 | `npm audit --omit=dev` | ✅ 0 vulnerabilidades | Next.js `16.4.6` y dependencias transitivas actualizadas |
 | CI | ✅ En verde | `.github/workflows/ci.yml`: `npm ci`, lint, typecheck y build |
 | Modelo lógico | ✅ Definido | `docs/10_Modelo_Logico.md` (F1-T1) |
+| Convenciones de datos | ✅ ADR-005 | `docs/adr/005-identificadores-timestamps-soft-delete-auditoria.md` (F1-T2) |
 | Tests | ❌ No existen | No hay framework ni scripts |
 | Base de datos | ❌ No existe | Sin `prisma/`, sin migraciones |
 | Autenticación | ❌ No existe | Login solo hace `preventDefault` |
@@ -278,7 +280,7 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 **Tareas:**
 
 - [x] **F1-T1** — Definir entidades, relaciones, cardinalidades y restricciones → `docs/10_Modelo_Logico.md` (reglas 08 y doc 04 sincronizados).
-- [ ] **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
+- [x] **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría → `docs/adr/005-identificadores-timestamps-soft-delete-auditoria.md`.
 - [ ] **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
 - [ ] **F1-T4** — Escribir `schema.prisma`.
 - [ ] **F1-T5** — Crear la primera migración.
@@ -590,16 +592,16 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 
 ## 7. Próximas 10 tareas en orden
 
-1. **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría.
-2. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
-3. **F1-T4** — Escribir `schema.prisma`.
-4. **F1-T5** — Crear la primera migración.
-5. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
-6. **F1-T7** — Crear ERD y diccionario de datos.
-7. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
-8. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
-9. **F2-T1** — Cerrar D-002 con un ADR (autenticación).
-10. **F2-T2** — Modelar usuarios, roles, permisos y relación rol-permiso.
+1. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
+2. **F1-T4** — Escribir `schema.prisma`.
+3. **F1-T5** — Crear la primera migración.
+4. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
+5. **F1-T7** — Crear ERD y diccionario de datos.
+6. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
+7. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
+8. **F2-T1** — Cerrar D-002 con un ADR (autenticación).
+9. **F2-T2** — Modelar usuarios, roles, permisos y relación rol-permiso.
+10. **F2-T3** — Implementar login, logout y sesión.
 
 ---
 
@@ -838,6 +840,17 @@ npx prisma db seed
 - Se sincronizaron `docs/08_Reglas_Negocio_Unificadas.md` (v1.1) y la nota de `docs/04_Modelo_Datos_Conceptual.md`.
 - Próxima tarea: **F1-T2 — Decidir IDs, timestamps, soft delete y auditoría**.
 
+### 2026-12-21 — Fase 1: convenciones de IDs, fechas, soft delete y auditoría (F1-T2)
+
+- Verificación previa: build ✅, lint ✅, typecheck ✅ (exit 0); sin cambios en código de aplicación.
+- Se redactó `docs/adr/005-identificadores-timestamps-soft-delete-auditoria.md` (✅ Aceptado):
+  - **IDs:** UUID v7 (`uuid` de PostgreSQL) para todas las entidades de dominio; excepción `Auditoria.id` con `bigint GENERATED ALWAYS AS IDENTITY`.
+  - **Nombres y fechas:** base en `snake_case`, Prisma en `camelCase` con `@map`; `created_at`/`updated_at` `timestamptz` UTC (`@updatedAt`); `fecha_*` como `date`; `fecha_hora_*` como `timestamptz` UTC; interfaz en `America/Santiago`.
+  - **Soft delete:** `deleted_at`, `deleted_by`, `deleted_motivo` en `Usuario`, `Sujeto`, `DocumentoIdentidad`, `Caso`, `MedidaCautelar` y `Documento` (F6); unicidades con índices parciales `WHERE deleted_at IS NULL` escritos en SQL de migración; `Usuario` usa `estado = INACTIVO` para baja normal y soft delete solo para cuentas erróneas; FKs `RESTRICT`.
+  - **Auditoría:** append-only real con dos roles (`siged_app` solo `SELECT`/`INSERT`, sin `UPDATE`/`DELETE` sobre `Auditoria` y `HitoProcesal`; `siged_migrator` para DDL) más trigger `BEFORE UPDATE OR DELETE`; auditoría en la misma transacción de la acción; `Auditoria` con `detalle` jsonb mínimo.
+- Se actualizaron `docs/10_Modelo_Logico.md` (v1.1), `docs/adr/README.md` (índice con ADR-005) y este plan.
+- Próxima tarea: **F1-T3 — Instalar Prisma y PostgreSQL; crear `.env.example`**.
+
 ### Día 1 — Arquitectura y React (unificado desde `avance diario.md`)
 
 **Aprendí:**
@@ -880,3 +893,4 @@ Comprendí que una aplicación web no es solamente HTML. Cada tecnología tiene 
 | 1.9 | 2026-12-01 | F0-T11 completada: Next.js 16.4.6 y `npm audit` en 0; Fase 0 cerrada, §7 avanza a F1-T1 |
 | 1.10 | 2026-12-21 | Renombrado `docs/01_Vision_Proyectyo.md` → `docs/01_Vision_Proyecto.md` y referencias actualizadas |
 | 1.11 | 2026-12-21 | F1-T1 completada: `docs/10_Modelo_Logico.md`; D-005 y D-006 actualizadas; doc 08 v1.1 y doc 04 sincronizados; §7 avanza a F1-T2 |
+| 1.12 | 2026-12-21 | F1-T2 completada: ADR-005 (UUID v7, timestamps UTC, soft delete con índices parciales, auditoría append-only con dos roles y trigger); `10_Modelo_Logico.md` v1.1; §7 avanza a F1-T3 |
