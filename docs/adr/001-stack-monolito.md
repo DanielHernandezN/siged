@@ -31,6 +31,13 @@ Elegimos opción 1: **monolito modular dentro de Next.js**, con PostgreSQL como 
 
 En lenguaje simple: una sola app Next.js hace la web y el backend, guarda todo en PostgreSQL y habla con la BD solo vía Prisma con migraciones.
 
+## Implementación (F1-T3, 2026-12-27)
+
+- Prisma ORM **7.10.1**: `prisma`, `@prisma/client`, `@prisma/adapter-pg`, `pg` y `dotenv`. Prisma 7 exige un driver adapter y se configura en `prisma.config.ts` (F1-T4).
+- Se descartó Prisma 8.0.1 por ahora: cambia a contracts/migrations con otra API y el plan está escrito sobre `schema.prisma` + `prisma migrate dev`.
+- `overrides` (`effect 3.22.6`, `mysql2 3.27.0`) corrigen vulnerabilidades del CLI de Prisma 7 para dejar `npm audit` en 0; la aplicación no usa MySQL.
+- PostgreSQL 19 local con dos roles: `siged_app` (runtime) y `siged_migrator` (migraciones), según ADR-005.
+
 ## Consecuencias
 
 - Positivo: desarrollo rápido, `prisma migrate dev` reproduce la BD desde cero, auditoría y soft delete se modelan una vez.

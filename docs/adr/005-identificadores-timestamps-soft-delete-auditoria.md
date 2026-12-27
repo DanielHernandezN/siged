@@ -100,7 +100,7 @@ Antes de escribir `schema.prisma` (F1-T4) hay que fijar cuatro convenciones que 
 - Dos roles de base de datos:
   - `siged_app`: usuario de la aplicación en runtime. `SELECT`/`INSERT` en todas las tablas; **sin `UPDATE` ni `DELETE`** sobre `Auditoria` y `HitoProcesal`; sin DDL.
   - `siged_migrator`: dueño del esquema; ejecuta migraciones.
-- Variables de entorno: `DATABASE_URL` (rol de aplicación) y `DIRECT_URL`/`MIGRATE_DATABASE_URL` (rol migrador). Detalle en `.env.example` (F1-T3).
+- Variables de entorno: `DATABASE_URL` (rol de aplicación) y `DIRECT_URL` (rol migrador). Detalle en `.env.example` (F1-T3).
 - Doble barrera: permisos por rol **más** un trigger `BEFORE UPDATE OR DELETE` en `Auditoria` y `HitoProcesal` que lanza excepción.
 - Campos de `Auditoria`: `id` (bigint identity), `empresa_id`, `usuario_id` (NULL si es sistema), `accion`, `entidad`, `entidad_id`, `fecha_hora`, `detalle` (jsonb con el mínimo necesario, sin PII innecesaria), `ip_origen`.
 - La inserción en `Auditoria` ocurre en la **misma transacción** que la acción auditada; si la acción falla, no queda auditoría huérfana.
@@ -112,4 +112,4 @@ En lenguaje simple: cada registro tiene una cédula larga y no adivinable; las h
 
 - **Positivo:** menos riesgo de IDOR; fechas sin ambigüedad; unicidades correctas con borrado lógico; auditoría a prueba de código defectuoso.
 - **Negativo:** hay que generar y validar UUID v7; los índices parciales y los triggers viven en SQL de migración (no en `schema.prisma`); administrar dos roles y dos URLs de conexión.
-- **Pendiente:** definir el generador de UUID v7 concreto y el archivo `.env.example` (F1-T3/T4); implementar roles, permisos, triggers e índices parciales en la primera migración (F1-T5); probar que `siged_app` no puede modificar `Auditoria` (F1-T8 y F8-T4).
+- **Pendiente:** definir el generador de UUID v7 concreto (F1-T4); implementar roles, permisos, triggers e índices parciales en la primera migración (F1-T5); probar que `siged_app` no puede modificar `Auditoria` (F1-T8 y F8-T4). `.env.example` ya está creado (F1-T3).

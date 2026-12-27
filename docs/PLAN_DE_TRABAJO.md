@@ -3,10 +3,10 @@
 > **Este es el documento de continuidad del proyecto.**
 > Al iniciar cualquier sesión, se lee este archivo primero. No se empieza desde cero.
 >
-> **Última actualización:** 2026-12-21
+> **Última actualización:** 2026-12-27
 > **Fase actual:** Fase 1 — Modelo de datos y base de datos
-> **Próxima tarea:** F1-T3 — Instalar Prisma y PostgreSQL; crear `.env.example`
-> **Estado:** Fase 0 cerrada. Fase 1 en curso: F1-T1 (modelo lógico) y F1-T2 (ADR-005: UUID v7, timestamps UTC, soft delete y auditoría append-only) completadas. Build, typecheck, lint, CI y `npm audit` en verde.
+> **Próxima tarea:** F1-T4 — Escribir `schema.prisma` (incluye `prisma.config.ts` en Prisma 7)
+> **Estado:** Fase 0 cerrada. Fase 1 en curso: F1-T1 (modelo lógico), F1-T2 (ADR-005) y F1-T3 (PostgreSQL 19 local + Prisma 7.10.1 + `.env.example`) completadas. Build, typecheck, lint, CI y `npm audit` en verde.
 > **Nota:** este es el ÚNICO documento de inicio. `docs/PROYECTO_RUTA.md` (histórico 2026-10-19) y `docs/avance diario.md` fueron unificados aquí el 2026-11-04 y eliminados para evitar confusión.
 
 ---
@@ -17,17 +17,18 @@ Este bloque se actualiza al terminar **cada** sesión. Es lo primero que debe le
 
 | Campo | Valor |
 |---|---|
-| Fecha de la última sesión | 2026-12-21 |
+| Fecha de la última sesión | 2026-12-27 |
 | Fase actual | Fase 1 — Modelo de datos y base de datos |
-| Última tarea completada | F1-T2 — Decidir IDs, timestamps, soft delete y auditoría |
+| Última tarea completada | F1-T3 — Instalar Prisma y PostgreSQL; crear `.env.example` |
 | Tarea en curso | Ninguna |
-| Próxima tarea | F1-T3 — Instalar Prisma y PostgreSQL; crear `.env.example` |
+| Próxima tarea | F1-T4 — Escribir `schema.prisma` (incluye `prisma.config.ts` en Prisma 7) |
 | Build (`npm run build`) | ✅ Pasa |
 | Typecheck (`npx tsc --noEmit`) | ✅ Sin errores |
 | Lint (`npm run lint`) | ✅ Sin errores ni advertencias |
-| Dependencias (`npm audit --omit=dev`) | ✅ 0 vulnerabilidades |
-| Base de datos | ❌ No existe |
-| Autenticación real | ❌ No existe |
+| Dependencias (`npm audit --omit=dev`) | ✅ 0 vulnerabilidades | `overrides` 3.x para `effect` y `mysql2` del CLI de Prisma 7 |
+| Base de datos | ✅ PostgreSQL 19 local operativo | Base `siged` (UTF8, timezone UTC), roles `siged_app` y `siged_migrator`; sin `schema.prisma` ni migraciones (F1-T4/F1-T5). Servidor iniciado con `pg_ctl` (no es servicio de Windows) |
+| Prisma | ✅ 7.10.1 instalado | `prisma`, `@prisma/client`, `@prisma/adapter-pg`, `pg`, `dotenv`; pendiente `prisma.config.ts` y `schema.prisma` (F1-T4) |
+| Autenticación real | ❌ No existe | |
 | Tests | ❌ No existen |
 | CI | ✅ En verde | GitHub Actions ejecuta lint, typecheck y build |
 | Modelo lógico | ✅ Definido | `docs/10_Modelo_Logico.md` (F1-T1; v1.1 con convenciones de F1-T2) |
@@ -172,7 +173,7 @@ Si el tiempo no alcanza:
 | Modelo lógico | ✅ Definido | `docs/10_Modelo_Logico.md` (F1-T1) |
 | Convenciones de datos | ✅ ADR-005 | `docs/adr/005-identificadores-timestamps-soft-delete-auditoria.md` (F1-T2) |
 | Tests | ❌ No existen | No hay framework ni scripts |
-| Base de datos | ❌ No existe | Sin `prisma/`, sin migraciones |
+| Base de datos | ✅ PostgreSQL 19 local | Base `siged` con roles `siged_app` y `siged_migrator`; Prisma 7.10.1 instalado; sin `schema.prisma` ni migraciones todavía (F1-T4/F1-T5) |
 | Autenticación | ❌ No existe | Login solo hace `preventDefault` |
 | Protección de rutas | ❌ No existe | Sin middleware ni verificación server-side |
 
@@ -189,9 +190,9 @@ Si el tiempo no alcanza:
 ### 4.3 Deuda conocida
 
 - Documentos de negocio con contradicciones de roles, medidas y reincidencia.
-- Modelo de datos solo conceptual.
+- Modelo de datos lógico definido; `schema.prisma` pendiente (F1-T4).
 - Historial de Git con mensajes poco descriptivos.
-- Sin `.env.example`, sin `.nvmrc`, sin Prettier.
+- Sin `.nvmrc` ni Prettier; `.env.example` creado en F1-T3.
 - Sin tests.
 
 ---
@@ -281,8 +282,8 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 
 - [x] **F1-T1** — Definir entidades, relaciones, cardinalidades y restricciones → `docs/10_Modelo_Logico.md` (reglas 08 y doc 04 sincronizados).
 - [x] **F1-T2** — Decidir IDs, timestamps, soft delete y auditoría → `docs/adr/005-identificadores-timestamps-soft-delete-auditoria.md`.
-- [ ] **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
-- [ ] **F1-T4** — Escribir `schema.prisma`.
+- [x] **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
+- [ ] **F1-T4** — Escribir `schema.prisma` (incluye `prisma.config.ts` en Prisma 7).
 - [ ] **F1-T5** — Crear la primera migración.
 - [ ] **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
 - [ ] **F1-T7** — Crear ERD y diccionario de datos.
@@ -592,16 +593,16 @@ Las fases 6 y 7 son importantes, pero se pueden recortar si el plazo aprieta.
 
 ## 7. Próximas 10 tareas en orden
 
-1. **F1-T3** — Instalar Prisma y PostgreSQL; crear `.env.example`.
-2. **F1-T4** — Escribir `schema.prisma`.
-3. **F1-T5** — Crear la primera migración.
-4. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
-5. **F1-T7** — Crear ERD y diccionario de datos.
-6. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
-7. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
-8. **F2-T1** — Cerrar D-002 con un ADR (autenticación).
-9. **F2-T2** — Modelar usuarios, roles, permisos y relación rol-permiso.
-10. **F2-T3** — Implementar login, logout y sesión.
+1. **F1-T4** — Escribir `schema.prisma` (incluye `prisma.config.ts` en Prisma 7).
+2. **F1-T5** — Crear la primera migración.
+3. **F1-T6** — Crear seed: empresa, sucursal, roles, permisos y usuarios de prueba.
+4. **F1-T7** — Crear ERD y diccionario de datos.
+5. **F1-T8** — Probar restricciones: unicidad, claves foráneas, soft delete y aislamiento por empresa.
+6. **F1-T9** — Crear el cliente Prisma reutilizable para la aplicación.
+7. **F2-T1** — Cerrar D-002 con un ADR (autenticación).
+8. **F2-T2** — Modelar usuarios, roles, permisos y relación rol-permiso.
+9. **F2-T3** — Implementar login, logout y sesión.
+10. **F2-T4** — Implementar hash de contraseñas con Argon2id.
 
 ---
 
@@ -684,7 +685,13 @@ git status
 git diff
 git log --oneline -10
 
-# Futuro (cuando exista Prisma)
+# PostgreSQL local (Scoop, Windows)
+pg_ctl -D "$env:USERPROFILE\scoop\persist\postgresql\data" start
+pg_ctl -D "$env:USERPROFILE\scoop\persist\postgresql\data" status
+pg_ctl -D "$env:USERPROFILE\scoop\persist\postgresql\data" stop
+
+# Prisma (instalado en F1-T3; comandos operativos al crear schema.prisma y prisma.config.ts en F1-T4)
+npx prisma --version
 npx prisma migrate dev
 npx prisma generate
 npx prisma studio
@@ -851,6 +858,17 @@ npx prisma db seed
 - Se actualizaron `docs/10_Modelo_Logico.md` (v1.1), `docs/adr/README.md` (índice con ADR-005) y este plan.
 - Próxima tarea: **F1-T3 — Instalar Prisma y PostgreSQL; crear `.env.example`**.
 
+### 2026-12-27 — Fase 1: Prisma, PostgreSQL y `.env.example` (F1-T3)
+
+- Verificación previa: build ✅, lint ✅, typecheck ✅ (exit 0); estado coincidía con el plan.
+- Se instaló **PostgreSQL 19.0** con Scoop (`~\scoop\apps\postgresql\current`; datos en `~\scoop\persist\postgresql\data`; inicializado con `initdb`). Se inicia con `pg_ctl -D "$env:USERPROFILE\scoop\persist\postgresql\data" start`; no quedó registrado como servicio de Windows.
+- Se creó la base `siged` (UTF8, timezone UTC, owner `siged_migrator`) y los roles `siged_app` y `siged_migrator` (ADR-005). Las credenciales locales quedaron en `.env` (ignorado por Git); `.env.example` contiene placeholders.
+- Se instaló **Prisma ORM 7.10.1**: `prisma`, `@prisma/client`, `@prisma/adapter-pg`, `pg`, `dotenv` y `@types/pg`. Se eligió la rama 7 (no 8.0.1) porque el flujo del plan usa `schema.prisma` + `prisma migrate dev`; Prisma 8 cambia a contracts y otra API de migración.
+- `npm audit` quedó en **0** (producción y completo): `overrides` `effect 3.22.6` y `mysql2 3.27.0` (dependencias del CLI de Prisma; la app no usa MySQL) y `npm audit fix` actualizó `semver`.
+- Se creó `.env.example` con `DATABASE_URL` (rol `siged_app`) y `DIRECT_URL` (rol `siged_migrator`); `.gitignore` permite versionar `.env.example` (`!.env.example`). README actualizado.
+- Verificación final: conexiones `psql` y `pg` como ambos roles OK; base con timezone UTC; `npx prisma --version` → 7.10.1; build ✅, lint ✅, typecheck ✅. Sin cambios en código de aplicación.
+- Próxima tarea: **F1-T4 — Escribir `schema.prisma`** (incluye `prisma.config.ts` en Prisma 7).
+
 ### Día 1 — Arquitectura y React (unificado desde `avance diario.md`)
 
 **Aprendí:**
@@ -894,3 +912,4 @@ Comprendí que una aplicación web no es solamente HTML. Cada tecnología tiene 
 | 1.10 | 2026-12-21 | Renombrado `docs/01_Vision_Proyectyo.md` → `docs/01_Vision_Proyecto.md` y referencias actualizadas |
 | 1.11 | 2026-12-21 | F1-T1 completada: `docs/10_Modelo_Logico.md`; D-005 y D-006 actualizadas; doc 08 v1.1 y doc 04 sincronizados; §7 avanza a F1-T2 |
 | 1.12 | 2026-12-21 | F1-T2 completada: ADR-005 (UUID v7, timestamps UTC, soft delete con índices parciales, auditoría append-only con dos roles y trigger); `10_Modelo_Logico.md` v1.1; §7 avanza a F1-T3 |
+| 1.13 | 2026-12-27 | F1-T3 completada: PostgreSQL 19 local + roles `siged_app`/`siged_migrator`, Prisma 7.10.1 con adapter pg, `.env.example` y `overrides` para `npm audit` en 0; §7 avanza a F1-T4 |

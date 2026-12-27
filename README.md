@@ -16,7 +16,8 @@ Plataforma para centralizar el registro y la consulta de eventos delictuales en 
 | TypeScript | ✅ Sin errores |
 | ESLint | ✅ Sin errores ni advertencias |
 | Landing y login | ✅ UI inicial |
-| Base de datos | ❌ Pendiente |
+| Base de datos | 🟡 PostgreSQL 19 local listo; esquema y migraciones pendientes |
+| Prisma | ✅ 7.10.1 instalado (adapter `pg`) |
 | Autenticación real | ❌ Pendiente |
 | RBAC y permisos | ❌ Pendiente |
 | Tests | ❌ Pendientes |
@@ -31,6 +32,7 @@ El login actual **no autentica**: solo captura los campos y evita el envío del 
 
 - Node.js **20.9.0 o superior**.
 - npm.
+- PostgreSQL **19** para desarrollo local (iniciar con `pg_ctl -D "$env:USERPROFILE\scoop\persist\postgresql\data" start` en este equipo, donde se instaló con Scoop).
 
 Versión usada durante el desarrollo inicial: Node.js `v26.12.0`, npm `11.20.0`.
 
@@ -53,6 +55,16 @@ npm run build    # Build de producción
 npm run start    # Servir el build
 npm run lint     # Análisis estático
 npx tsc --noEmit # Verificación de tipos
+```
+
+### Entorno local
+
+Copiar `.env.example` a `.env` y completar las credenciales de los roles `siged_app` (runtime) y `siged_migrator` (migraciones). `.env` está ignorado por Git.
+
+En este equipo PostgreSQL 19 se instaló con Scoop y el servidor se inicia manualmente:
+
+```powershell
+pg_ctl -D "$env:USERPROFILE\scoop\persist\postgresql\data" start
 ```
 
 ---
@@ -109,7 +121,7 @@ El MVP debe responder esa pregunta en segundos, con permisos por rol y trazabili
 
 ## Próximos pasos
 
-1. Definir el modelo de datos y la base PostgreSQL.
+1. Escribir `schema.prisma`, crear la primera migración y el seed (PostgreSQL y Prisma ya instalados).
 2. Implementar autenticación y RBAC.
 3. Construir la primera rebanada vertical: búsqueda y ficha de sujeto.
 4. Agregar tests y desplegar.
